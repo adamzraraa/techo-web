@@ -86,7 +86,7 @@
 
   grille.innerHTML = PRODUITS.map(function (p, n) {
     var commande = p.disponible
-      ? '<a class="btn btn-dark btn-small" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander</a>"
+      ? '<a class="btn btn-primary btn-small" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander</a>"
       : '<span class="epuise">Épuisé</span>';
     return (
       '<li class="carte' + (p.disponible ? "" : " est-epuise") + '">' +
@@ -125,8 +125,8 @@
     };
 
     document.getElementById("fiche-actions").innerHTML = p.disponible
-      ? '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander sur WhatsApp</a>"
-      : '<p class="epuise">Ce modèle est épuisé.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="' +
+      ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander sur WhatsApp</a>"
+      : '<p class="epuise">Ce modèle est épuisé.</p><a class="btn btn-outline" target="_blank" rel="noopener" href="' +
         lienWhatsApp("Bonjour, le jabador « " + p.nom + " » sera-t-il de nouveau disponible ?") + '">Demander s\'il revient</a>';
 
     fiche.showModal();

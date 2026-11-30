@@ -1,45 +1,53 @@
 /* ── Polices (hébergées sur le site, aucun appel externe) ── */
 @font-face {
-  font-family: "El Messiri";
-  src: url("../fonts/el-messiri-latin-500-normal.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "El Messiri";
-  src: url("../fonts/el-messiri-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "Albert Sans";
-  src: url("../fonts/albert-sans-latin-400-normal.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Albert Sans";
-  src: url("../fonts/albert-sans-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 
 :root {
-  --grenat: #5e1429;
-  --grenat-nuit: #3d0b19;
-  --fil-or: #c9a45c;
-  --bronze: #7c5a17;
-  --amande: #edefe4;
-  --amande-ombre: #dfe3d3;
-  --encre: #2a1a1f;
-  --encre-douce: #5d4a50;
-  --blanc: #fbfbf7;
+  --ivoire: #fbfaf6;      /* fond de page */
+  --ecru: #f4f0e5;        /* fond des vignettes */
+  --sauge: #eef0e8;       /* bande de couleur discrète */
+  --or: #bf9b4e;          /* filets et ornements */
+  --or-fonce: #8a6a1e;    /* doré lisible pour le texte et les boutons */
+  --or-nuit: #6c5214;
+  --encre: #26221c;
+  --encre-douce: #6b6459;
+  --sapin: #23362e;       /* touche de couleur sobre */
 
-  --titre: "El Messiri", "Palatino Linotype", Georgia, serif;
-  --texte: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --titre: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --texte: "Jost", "Century Gothic", system-ui, sans-serif;
 
   --gouttiere: clamp(1.25rem, 5vw, 3rem);
-  --large: 72rem;
+  --large: 70rem;
+  --filet: 1px solid rgb(191 155 78 / 0.55);
 }
 
 *,
@@ -50,9 +58,9 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--amande);
+  background: var(--ivoire);
   color: var(--encre);
-  font: 400 1.0625rem/1.6 var(--texte);
+  font: 400 1.0625rem/1.7 var(--texte);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,23 +68,25 @@ img, svg { display: block; max-width: 100%; }
 
 [hidden] { display: none !important; }
 
+::selection { background: var(--sapin); color: var(--ivoire); }
+
 h1, h2, h3 {
   font-family: var(--titre);
-  font-weight: 700;
-  line-height: 1.12;
+  font-weight: 500;
+  line-height: 1.1;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.5rem, 7.2vw, 4.75rem); letter-spacing: -0.01em; }
-h2 { font-size: clamp(1.85rem, 4.2vw, 2.75rem); color: var(--grenat); }
-h3 { font-size: 1.35rem; font-weight: 500; }
+h1 { font-size: clamp(2.7rem, 6.6vw, 4.9rem); letter-spacing: -0.005em; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); }
+h3 { font-size: 1.65rem; }
 
-p { margin: 0 0 1rem; max-width: 62ch; }
+p { margin: 0 0 1rem; max-width: 60ch; }
 
 a { color: inherit; }
 
 :focus-visible {
-  outline: 3px solid var(--fil-or);
+  outline: 2px solid var(--sapin);
   outline-offset: 3px;
 }
 
@@ -90,7 +100,7 @@ a { color: inherit; }
   left: -999px;
   top: 0.5rem;
   z-index: 10;
-  background: var(--blanc);
+  background: var(--ivoire);
   padding: 0.5rem 1rem;
 }
 .skip:focus { left: 0.5rem; }
@@ -100,283 +110,298 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0.7rem 1.5rem;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
-  font: 600 1rem/1.2 var(--texte);
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0.7rem 1.9rem;
+  border: 1px solid var(--or-fonce);
+  border-radius: 2px;
+  font: 500 0.9375rem/1.2 var(--texte);
+  letter-spacing: 0.05em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn-small { min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.9375rem; }
-.btn-light { background: var(--blanc); color: var(--grenat); }
-.btn-light:hover { background: var(--fil-or); color: var(--grenat-nuit); }
-.btn-outline { border-color: rgb(251 251 247 / 0.7); color: var(--blanc); background: rgb(61 11 25 / 0.35); }
-.btn-outline:hover { background: var(--blanc); color: var(--grenat); }
-.btn-dark { background: var(--grenat); color: var(--blanc); }
-.btn-dark:hover { background: var(--grenat-nuit); }
-.btn-ghost { border-color: var(--grenat); color: var(--grenat); }
-.btn-ghost:hover { background: var(--grenat); color: var(--blanc); }
+.btn-small { min-height: 2.75rem; padding: 0.5rem 1.4rem; font-size: 0.875rem; }
+.btn-primary { background: var(--or-fonce); color: #fff; }
+.btn-primary:hover { background: var(--or-nuit); border-color: var(--or-nuit); }
+.btn-outline { border-color: var(--or); color: var(--or-nuit); background: transparent; }
+.btn-outline:hover { background: var(--or-fonce); border-color: var(--or-fonce); color: #fff; }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
 }
 
-/* ── En-tête : le tissu lui-même ── */
+/* ── Ornement : un motif de brocart entre deux filets dorés ── */
+.ornement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--or);
+}
+.ornement::before,
+.ornement::after {
+  content: "";
+  width: clamp(3rem, 12vw, 7rem);
+  border-top: var(--filet);
+}
+
+/* ── En-tête ── */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--grenat);
-  color: var(--blanc);
-  min-height: min(46rem, 92svh);
-  display: flex;
-  flex-direction: column;
+  text-align: center;
 }
+/* Trame de brocart en fil doré, qui s'efface derrière le texte. */
 .hero-cloth {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -2;
-}
-/* Assombrit le côté du texte pour qu'il reste lisible sur le motif. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgb(61 11 25 / 0.92) 0%, rgb(61 11 25 / 0.72) 45%, rgb(61 11 25 / 0.1) 100%);
-}
-/* Un seul reflet qui traverse le brocart à l'ouverture de la page. */
-.hero-sheen {
-  position: absolute;
-  inset: -20% -60%;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 42%, rgb(240 220 174 / 0.22) 50%, transparent 58%);
-  transform: translateX(-60%);
-  animation: reflet 2.4s 0.3s ease-out forwards;
-  pointer-events: none;
-}
-@keyframes reflet {
-  to { transform: translateX(60%); }
+  color: var(--or);
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, transparent 45%, #000 100%);
 }
 
 .nav {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  flex-wrap: wrap;
-  padding-block: 1.25rem;
+  gap: 1rem;
+  padding-block: 2.25rem 0;
 }
 .brand {
-  font: 700 1.5rem/1 var(--titre);
+  font: 600 1.45rem/1 var(--titre);
+  letter-spacing: 0.32em;
+  margin: 0 -0.32em 0 0;
+  text-transform: uppercase;
   text-decoration: none;
-  margin: 0;
+  color: var(--or-fonce);
 }
 .nav ul,
 .footer ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  justify-content: center;
+  gap: 0.25rem 2.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.nav a:not(.brand),
+.nav li a,
 .footer li a {
   display: inline-block;
   padding-block: 0.5rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.05em;
   text-decoration: none;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
 }
-.nav a:not(.brand):hover,
-.footer li a:hover { border-bottom-color: var(--fil-or); }
+.nav li a:hover { color: var(--or-nuit); border-bottom-color: var(--or); }
 
 .hero-text {
-  margin-block: auto;
-  padding-block: 3rem 5rem;
+  padding-block: clamp(4rem, 12vw, 8.5rem) clamp(4.5rem, 12vw, 8rem);
 }
-.hero-text h1 { max-width: 15ch; }
+.hero-text h1 { max-width: 17ch; margin-inline: auto; }
 .hero-text p {
-  margin-top: 1.5rem;
-  max-width: 34ch;
-  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-  line-height: 1.5;
+  margin: 1.75rem auto 0;
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 2vw, 1.2rem);
+  color: var(--encre-douce);
 }
-
-/* Galon tressé en bas de l'en-tête, comme la sfifa qui borde un jabador. */
-.sfifa {
-  height: 14px;
-  background:
-    repeating-linear-gradient(60deg, transparent 0 5px, var(--bronze) 5px 7px),
-    repeating-linear-gradient(-60deg, transparent 0 5px, var(--bronze) 5px 7px),
-    var(--fil-or);
-}
+.hero-text .ornement { margin-bottom: 2.25rem; }
 
 /* ── Sections ── */
-.section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+.section { padding-block: clamp(4.5rem, 11vw, 8.5rem); }
+.section-head { text-align: center; }
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  margin: 1.5rem auto 0;
+  border-top: 1px solid var(--or);
+}
 .lead {
-  margin-top: 0.75rem;
+  margin: 1.5rem auto 0;
   color: var(--encre-douce);
   font-size: 1.125rem;
 }
 .narrow { max-width: 46rem; }
 .notice {
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--blanc);
-  border-left: 4px solid var(--fil-or);
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  text-align: center;
+  border: var(--filet);
 }
 
 /* ── Grille des modèles ── */
 .grid {
   list-style: none;
-  margin: 2.5rem 0 0;
+  margin: clamp(3rem, 7vw, 4.5rem) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.75rem 1.75rem;
+  gap: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
 }
 .visuel {
+  position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 4 / 5;
   padding: 0;
   border: 0;
-  background: var(--blanc);
+  background: var(--ecru);
   overflow: hidden;
 }
+/* Fin cadre doré en retrait, comme un passe-partout. */
+.visuel::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: var(--filet);
+  pointer-events: none;
+}
 button.visuel { cursor: zoom-in; }
-.visuel svg { width: 100%; height: 100%; padding: 8%; }
+.visuel svg { width: 100%; height: 100%; padding: 13%; }
 .visuel img { width: 100%; height: 100%; object-fit: cover; }
-button.visuel > * { transition: transform 0.35s ease; }
-button.visuel:hover > * { transform: scale(1.04); }
+button.visuel > * { transition: transform 0.5s ease; }
+button.visuel:hover > * { transform: scale(1.035); }
 
+.carte { text-align: center; }
 .carte-bas {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.9rem;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
 }
 .prix {
-  margin: 0.15rem 0 0;
-  font-weight: 600;
-  color: var(--bronze);
+  margin: 0.3rem auto 0;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--or-fonce);
 }
 .epuise {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin: 0;
-  font-weight: 600;
-  color: var(--encre-douce);
+  font-size: 0.9375rem;
+  letter-spacing: 0.05em;
+  color: var(--sapin);
 }
-.est-epuise .visuel > * { opacity: 0.45; }
+.est-epuise .visuel > * { opacity: 0.4; }
 
 /* ── Fait main ── */
-.band { background: var(--amande-ombre); }
+.band { background: var(--sauge); }
 .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 2.5rem clamp(2rem, 6vw, 5rem);
-  align-items: start;
+  gap: 3rem clamp(2.5rem, 8vw, 6.5rem);
+  align-items: center;
 }
-.split h2 { margin-bottom: 1.5rem; }
+.split h2 { margin-bottom: 1.75rem; }
+.split p { color: var(--encre-douce); }
 .facts { margin: 0; }
 .facts div {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 1.5rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid rgb(94 20 41 / 0.22);
+  padding-block: 1.15rem;
+  border-bottom: var(--filet);
 }
-.facts div:first-child { border-top: 1px solid rgb(94 20 41 / 0.22); }
-.facts dt { color: var(--encre-douce); }
-.facts dd { margin: 0; font-weight: 600; text-align: right; }
+.facts div:first-child { border-top: var(--filet); }
+.facts dt { color: var(--encre-douce); font-size: 0.9375rem; letter-spacing: 0.05em; }
+.facts dd { margin: 0; font: 500 1.4rem/1.2 var(--titre); text-align: right; }
 
 /* ── Étapes de commande (une vraie suite, donc numérotée) ── */
 .steps {
   list-style: none;
   counter-reset: etape;
-  margin: 2.5rem 0 0;
+  margin: clamp(3rem, 7vw, 4.5rem) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 2.75rem 2.5rem;
+  text-align: center;
 }
-.steps li {
-  counter-increment: etape;
-  padding-top: 1rem;
-  border-top: 2px solid var(--grenat);
-}
+.steps li { counter-increment: etape; color: var(--encre-douce); }
 .steps li::before {
   content: counter(etape);
   display: block;
-  font: 700 2.25rem/1 var(--titre);
-  color: var(--grenat);
-  margin-bottom: 0.5rem;
+  font: italic 500 3.25rem/1 var(--titre);
+  color: var(--or);
+  margin-bottom: 0.9rem;
 }
-.steps strong { display: block; }
+.steps strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font: 600 1.35rem/1.2 var(--titre);
+  color: var(--encre);
+}
 
 /* ── Questions ── */
-details { border-bottom: 1px solid rgb(94 20 41 / 0.22); }
-details:first-of-type { margin-top: 2rem; border-top: 1px solid rgb(94 20 41 / 0.22); }
+.faq { margin-top: clamp(2.5rem, 6vw, 3.5rem); border-top: var(--filet); }
+details { border-bottom: var(--filet); }
 summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding-block: 1.1rem;
-  font-weight: 600;
+  padding-block: 1.35rem;
+  font: 500 1.4rem/1.25 var(--titre);
   cursor: pointer;
   list-style: none;
 }
 summary::-webkit-details-marker { display: none; }
 summary::after {
   content: "+";
-  font: 500 1.6rem/1 var(--titre);
-  color: var(--grenat);
+  flex: none;
+  font: 400 1.5rem/1 var(--texte);
+  color: var(--or-fonce);
 }
 details[open] summary::after { content: "−"; }
-details p { padding-bottom: 1.1rem; margin: 0; }
+details p { padding-bottom: 1.5rem; margin: 0; color: var(--encre-douce); }
 
 /* ── Pied de page ── */
 .footer {
-  background: var(--grenat-nuit);
-  color: var(--blanc);
-  padding-block: 2.5rem;
+  border-top: var(--filet);
+  padding-block: 3.5rem 3rem;
+  text-align: center;
 }
-.footer-in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
+.footer .ornement { margin-bottom: 2rem; }
+.footer .brand { display: block; margin-bottom: 1.25rem; }
+.footer li a { color: var(--encre-douce); }
+.footer li a:hover { color: var(--sapin); border-bottom-color: var(--sapin); }
 
 /* ── Fiche détaillée ── */
 dialog {
-  width: min(100% - 2rem, 56rem);
+  width: min(100% - 2rem, 58rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
-  background: var(--amande);
+  background: var(--ivoire);
   color: var(--encre);
   overflow: auto;
 }
-dialog::backdrop { background: rgb(42 26 31 / 0.7); }
+dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 .fiche-in {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
-.fiche-texte { padding: clamp(1.5rem, 5vw, 3rem); align-self: center; }
-.fiche-texte h2 { margin-bottom: 0.25rem; padding-right: 2rem; }
-.fiche-texte .prix { font-size: 1.25rem; margin-bottom: 1.25rem; }
+.fiche-texte { padding: clamp(1.75rem, 5vw, 3.5rem); align-self: center; }
+.fiche-texte h2 { font-size: clamp(2rem, 4vw, 2.6rem); padding-right: 2rem; }
+.fiche-texte .prix { font-size: 1.15rem; margin: 0.5rem 0 1.5rem; }
+.fiche-texte .actions { justify-content: flex-start; }
 .muted { color: var(--encre-douce); }
 .close {
   position: absolute;
@@ -387,46 +412,54 @@ dialog::backdrop { background: rgb(42 26 31 / 0.7); }
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 0;
+  border: var(--filet);
   border-radius: 50%;
-  background: var(--blanc);
-  color: var(--grenat);
+  background: var(--ivoire);
+  color: var(--or-nuit);
   cursor: pointer;
 }
-.vignettes { display: flex; gap: 0.5rem; padding: 0.5rem; flex-wrap: wrap; }
+.vignettes { display: flex; gap: 0.5rem; padding: 0.6rem; flex-wrap: wrap; }
 .vignettes:empty { display: none; }
 .vignettes button {
   width: 4rem;
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 4 / 5;
   padding: 0;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   background: none;
   cursor: pointer;
 }
-.vignettes button[aria-current] { border-color: var(--grenat); }
+.vignettes button[aria-current] { border-color: var(--or-fonce); }
 .vignettes img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── Page de texte (mentions légales) ── */
-.page-head { background: var(--grenat); color: var(--blanc); }
-.prose { padding-block: 3rem 5rem; max-width: 46rem; }
-.prose h1 { font-size: clamp(2rem, 5vw, 3rem); color: var(--grenat); margin-bottom: 2rem; }
-.prose h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
-.prose mark { background: #f0dcae; padding: 0 0.2em; }
+.page-head { text-align: center; border-bottom: var(--filet); }
+.page-head .nav { padding-bottom: 1.75rem; }
+.prose { padding-block: 4rem 6rem; max-width: 44rem; }
+.prose h1 { font-size: clamp(2.3rem, 5vw, 3.2rem); margin-bottom: 2.5rem; }
+.prose h2 { font-size: 1.7rem; margin: 2.75rem 0 0.9rem; }
+.prose p { color: var(--encre-douce); }
+.prose mark { background: #f1e3bd; color: var(--encre); padding: 0 0.25em; }
 
 @media (max-width: 40rem) {
-  .hero::before {
-    background: linear-gradient(180deg, rgb(61 11 25 / 0.8) 0%, rgb(61 11 25 / 0.78) 70%, rgb(61 11 25 / 0.45) 100%);
+  .nav ul { gap: 0 1.25rem; }
+  .brand { font-size: 1.25rem; }
+  .hero-cloth {
+    -webkit-mask-image: linear-gradient(#000 0%, transparent 22%, transparent 80%, #000 100%);
+    mask-image: linear-gradient(#000 0%, transparent 22%, transparent 80%, #000 100%);
+    opacity: 0.4;
   }
-  .nav ul { gap: 0 1.1rem; font-size: 0.9375rem; }
-  .actions .btn { flex: 1 1 100%; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 0.9rem; }
-  .carte-bas { flex-direction: column; align-items: stretch; gap: 0.6rem; }
-  .carte-bas .epuise { min-height: 2.75rem; display: flex; align-items: center; }
+  .hero-text .actions .btn,
+  .section > .actions .btn { flex: 1 1 100%; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 2.75rem 1rem; }
+  .visuel::after { inset: 0.4rem; }
+  .carte-bas { gap: 0.8rem; }
+  .carte-bas .btn { align-self: stretch; padding-inline: 0.5rem; }
+  h3 { font-size: 1.45rem; }
+  .facts dd { font-size: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-sheen { animation: none; opacity: 0; }
   button.visuel > *, .btn { transition: none; }
   button.visuel:hover > * { transform: none; }
 }
