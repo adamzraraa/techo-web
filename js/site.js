@@ -579,3 +579,41 @@
   });
   document.head.appendChild(donnees);
 })();
+
+/* ══════════ Apparition des éléments au défilement ══════════
+   Chaque bloc monte doucement en place quand il entre dans l'écran.
+   Sans animation si la personne a demandé à réduire les mouvements. */
+(function () {
+  "use strict";
+
+  var CIBLES =
+    ".section-head, .carte, .mesure > *, .atelier > *, .steps li, #commander .actions, .avis li, .faq details, .footer-in > *, .prose > *";
+
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var observateur = new IntersectionObserver(
+    function (entrees) {
+      entrees.forEach(function (entree) {
+        if (!entree.isIntersecting) return;
+        var el = entree.target;
+        /* Les blocs d'une même rangée arrivent l'un après l'autre, de gauche à droite. */
+        var retard = Math.round((el.getBoundingClientRect().left / window.innerWidth) * 320);
+        el.style.transitionDelay = retard + "ms";
+        el.classList.add("visible");
+        observateur.unobserve(el);
+        /* Une fois en place, le bloc redevient un élément ordinaire. */
+        setTimeout(function () {
+          el.classList.remove("apparait", "visible");
+          el.style.transitionDelay = "";
+        }, retard + 1300);
+      });
+    },
+    { rootMargin: "0px 0px -7% 0px", threshold: 0.06 }
+  );
+
+  document.querySelectorAll(CIBLES).forEach(function (el) {
+    el.classList.add("apparait");
+    observateur.observe(el);
+  });
+  document.documentElement.classList.add("anime");
+})();
