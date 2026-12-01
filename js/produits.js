@@ -16,12 +16,34 @@ const BOUTIQUE = {
 
   // Adresse e-mail de contact. Laissez "" pour masquer le lien.
   email: "",
+
+  // Mesures du jabador (taille unique), affichées dans la fiche de chaque modèle.
+  // Laissez [] tant que vous ne les avez pas. Exemple :
+  //   mesures: [
+  //     { nom: "Longueur", valeur: "95 cm" },
+  //     { nom: "Tour de poitrine", valeur: "110 cm" },
+  //   ],
+  mesures: [],
+
+  // Composition du tissu et conseils d'entretien. Laissez "" pour ne rien afficher.
+  composition: "",
+  entretien: "",
 };
+
+/*
+  Avis de clientes. La rubrique « Avis » n'apparaît que s'il y en a au moins un.
+  N'y mettez que de vrais avis. Exemple :
+    const AVIS = [
+      { texte: "Le tissu est magnifique.", prenom: "Salma", ville: "Lyon" },
+    ];
+*/
+const AVIS = [];
 
 /*
   Un bloc { ... } par modèle.
 
-  nom          Le nom affiché.
+  nom          Le nom affiché. Il sert aussi à fabriquer le lien du modèle
+               (« Bleu nuit » donne un lien qui se termine par #jabador-bleu-nuit).
   description  Une ou deux phrases sur le modèle.
   prix         Le prix en euros, sans le symbole.
   disponible   true = en vente, false = affiché « Épuisé ».

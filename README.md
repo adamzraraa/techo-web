@@ -11,6 +11,14 @@ Tout se passe dans **`js/produits.js`** :
 - `whatsapp` : votre numéro au format international, sans `+` ni espaces (`33612345678` pour le 06 12 34 56 78).
 - `instagram` et `email` : facultatifs, laissez `""` pour les masquer.
 - `PRODUITS` : un bloc par modèle, avec son nom, sa description, son prix et `disponible: true` ou `false` (un modèle à `false` s'affiche « Épuisé »).
+- `mesures`, `composition`, `entretien` : s'affichent dans la fiche de chaque modèle dès qu'ils sont remplis.
+- `AVIS` : les avis de clientes. La rubrique « Avis » reste cachée tant que la liste est vide.
+
+### Ce que le site fait tout seul
+
+- **Un lien par modèle.** Dans la fiche d'un modèle, « Partager ce modèle » donne un lien qui ouvre directement ce jabador (il se termine par `#jabador-grenat`, par exemple). Pratique pour une story ou un message.
+- **Commande de plusieurs modèles.** Le bouton + ajoute un modèle à la sélection ; la barre en bas de l'écran envoie toute la sélection dans un seul message WhatsApp, avec le total.
+- **Aperçu de partage.** Quand le lien du site est partagé, l'image `images/partage.jpg` s'affiche avec le titre et la description.
 
 ### Ajouter les photos
 
@@ -25,6 +33,7 @@ Tant qu'un modèle n'a pas de photo, une illustration de jabador dans ses couleu
 - Le numéro WhatsApp, les prix et les modèles dans `js/produits.js`.
 - Les passages surlignés de `mentions-legales.html`.
 - Les réponses de la rubrique « Questions fréquentes » dans `index.html` (paiement, livraison, retours).
+- À la mise en ligne : indiquer l'adresse définitive du site dans `index.html` pour l'image de partage (`og:image` doit être une adresse complète, en `https://`), puis remplacer `images/partage.jpg` par une vraie photo si vous le souhaitez (1200 × 630 pixels).
 
 ## Voir le site sur son ordinateur
 

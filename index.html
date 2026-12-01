@@ -9,6 +9,12 @@
   <meta property="og:description" content="Hauts de jabador en brocart pour femme, taille unique. Commande par WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
+  <!-- Image affichée quand le lien du site est partagé (WhatsApp, Instagram, etc.). -->
+  <meta property="og:image" content="images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un jabador en brocart grenat à motifs dorés">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fbfaf6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,6 +30,7 @@
         <li><a href="#modeles">Modèles</a></li>
         <li><a href="#fait-main">Fait main</a></li>
         <li><a href="#commander">Commander</a></li>
+        <li data-avis hidden><a href="#avis">Avis</a></li>
         <li><a href="#questions">Questions</a></li>
       </ul>
       <a class="btn btn-outline btn-small nav-cta" data-whatsapp href="#commander">WhatsApp</a>
@@ -64,7 +71,7 @@
     <section id="modeles" class="section wrap">
       <div class="section-head">
         <h2>Les modèles</h2>
-        <p class="lead">Chaque jabador est vendu seul, sans pantalon, en taille unique.</p>
+        <p class="lead">Chaque jabador est vendu seul, sans pantalon, en taille unique. Pour en commander plusieurs, ajoutez-les à votre sélection avec le bouton +.</p>
       </div>
       <ul class="grid" id="grille-produits"></ul>
       <noscript>
@@ -91,10 +98,10 @@
     <section id="commander" class="section wrap">
       <div class="section-head">
         <h2>Commander par WhatsApp</h2>
-        <p class="lead">Pas de compte à créer ni de panier : la commande se fait par message.</p>
+        <p class="lead">Pas de compte à créer ni de paiement en ligne : la commande se fait par message.</p>
       </div>
       <ol class="steps">
-        <li><strong>Choisissez un modèle</strong> et appuyez sur « Commander ».</li>
+        <li><strong>Choisissez un modèle</strong> et appuyez sur « Commander ». Pour plusieurs modèles, ajoutez-les à votre sélection.</li>
         <li><strong>WhatsApp s'ouvre</strong> avec un message déjà écrit. Il vous reste à l'envoyer.</li>
         <li><strong>Nous vous répondons</strong> pour confirmer la disponibilité, la livraison et le paiement.</li>
         <li><strong>Votre jabador est expédié</strong> dès la commande confirmée.</li>
@@ -102,6 +109,15 @@
       <div class="actions">
         <a class="btn btn-primary" data-whatsapp href="#commander">Écrire sur WhatsApp</a>
         <a class="btn btn-outline" data-instagram hidden href="#commander">Écrire sur Instagram</a>
+      </div>
+    </section>
+
+    <section id="avis" class="section band" data-avis hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ce qu'en disent nos clientes</h2>
+        </div>
+        <ul class="avis" id="liste-avis"></ul>
       </div>
     </section>
 
@@ -151,6 +167,14 @@
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.8" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path stroke-width="2.6" d="M9 8.6c0 3.4 2.6 6 6 6"/></svg>
   </a>
 
+  <div class="selection" id="selection" role="region" aria-label="Ma sélection" hidden>
+    <div class="wrap selection-in">
+      <p aria-live="polite"><strong id="selection-compte"></strong> <span id="selection-noms"></span></p>
+      <button class="lien" type="button" data-vider>Vider</button>
+      <a class="btn btn-primary btn-small" id="selection-commander" target="_blank" rel="noopener" href="#commander">Commander</a>
+    </div>
+  </div>
+
   <dialog id="fiche" aria-labelledby="fiche-nom">
     <button class="close" type="button" data-fermer aria-label="Fermer">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -165,7 +189,9 @@
         <p class="prix" id="fiche-prix"></p>
         <p id="fiche-description"></p>
         <p class="muted">Haut seul, taille unique, cousu à la main au Maroc.</p>
+        <dl class="facts fiche-details" id="fiche-details" hidden></dl>
         <div class="actions" id="fiche-actions"></div>
+        <button class="lien" type="button" id="fiche-partager">Partager ce modèle</button>
       </div>
     </div>
   </dialog>

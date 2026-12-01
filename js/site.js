@@ -1,13 +1,29 @@
 (function () {
   "use strict";
 
+  /* ══════════ Outils ══════════ */
+
   var WHATSAPP_ICON =
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
     '<path stroke-width="1.8" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/>' +
     '<path stroke-width="2.6" d="M9 8.6c0 3.4 2.6 6 6 6"/></svg>';
+  var PLUS_ICON =
+    '<svg class="i-plus" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+    '<svg class="i-ok" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function echapper(texte) {
+    return String(texte).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
 
   function euros(prix) {
     return prix.toLocaleString("fr-FR") + " €";
+  }
+
+  /* « Bleu nuit » devient « bleu-nuit » : sert à fabriquer le lien de chaque modèle. */
+  function slug(nom) {
+    return nom.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function lienWhatsApp(message) {
@@ -18,8 +34,20 @@
     return "Bonjour, je souhaite commander le jabador « " + p.nom + " » (" + euros(p.prix) + "). Est-il toujours disponible ?";
   }
 
-  /* Illustration d'un jabador taillé dans le brocart du modèle,
-     affichée tant qu'aucune photo n'est renseignée. */
+  function messageSelection(liste) {
+    if (liste.length === 1) return messageCommande(liste[0]);
+    var total = liste.reduce(function (somme, p) { return somme + p.prix; }, 0);
+    return (
+      "Bonjour, je souhaite commander ces jabadors :\n" +
+      liste.map(function (p) { return "• " + p.nom + " (" + euros(p.prix) + ")"; }).join("\n") +
+      "\nTotal : " + euros(total) + "\nSont-ils toujours disponibles ?"
+    );
+  }
+
+  /* ══════════ Illustration ══════════
+     Un jabador taillé dans le brocart du modèle,
+     affiché tant qu'aucune photo n'est renseignée. */
+
   var CORPS =
     "M124 36C112 38 100 42 92 48Q56 112 30 200L64 216Q84 162 102 130C100 204 93 282 85 348" +
     "L215 348C207 282 200 204 198 130Q216 162 236 216L270 200Q244 112 208 48C200 42 188 38 176 36Q150 52 124 36Z";
@@ -29,7 +57,7 @@
     var f = p.couleurs.fond;
     var m = p.couleurs.motif;
     return (
-      '<svg viewBox="0 0 300 380" role="img" aria-label="Illustration du jabador ' + p.nom + '">' +
+      '<svg viewBox="0 0 300 380" role="img" aria-label="Illustration du jabador ' + echapper(p.nom) + '">' +
       "<defs>" +
       '<pattern id="' + id + '" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(.46)">' +
       '<rect width="40" height="56" fill="' + f + '"/>' +
@@ -69,12 +97,13 @@
 
   function visuel(p, n, photo) {
     if (photo) {
-      return '<img src="images/' + encodeURI(photo) + '" alt="Jabador ' + p.nom + '" loading="lazy">';
+      return '<img src="images/' + encodeURI(photo) + '" alt="Jabador ' + echapper(p.nom) + '" loading="lazy">';
     }
     return illustration(p, n);
   }
 
-  /* ── Liens de contact ── */
+  /* ══════════ Liens de contact ══════════ */
+
   document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
     a.href = lienWhatsApp("Bonjour, j'ai une question sur vos jabadors.");
     a.target = "_blank";
@@ -95,7 +124,21 @@
     });
   }
 
-  /* ── Grille des modèles ── */
+  /* ══════════ Avis de clientes ══════════ */
+
+  var avis = typeof AVIS === "undefined" ? [] : AVIS;
+  var listeAvis = document.getElementById("liste-avis");
+  if (listeAvis && avis.length) {
+    listeAvis.innerHTML = avis.map(function (a) {
+      var signature = [a.prenom, a.ville].filter(Boolean).map(echapper).join(", ");
+      return "<li><figure><blockquote><p>" + echapper(a.texte) + "</p></blockquote>" +
+        (signature ? "<figcaption>" + signature + "</figcaption>" : "") + "</figure></li>";
+    }).join("");
+    document.querySelectorAll("[data-avis]").forEach(function (el) { el.hidden = false; });
+  }
+
+  /* ══════════ Grille des modèles ══════════ */
+
   var grille = document.getElementById("grille-produits");
   if (!grille) return;
 
@@ -104,15 +147,21 @@
     return;
   }
 
+  PRODUITS.forEach(function (p) { p.slug = slug(p.nom); });
+
   grille.innerHTML = PRODUITS.map(function (p, n) {
+    var nom = echapper(p.nom);
     var commande = p.disponible
       ? '<a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander</a>"
       : '<span class="epuise">Épuisé</span>';
+    var choisir = p.disponible
+      ? '<button class="choisir" type="button" data-choisir="' + n + '" aria-pressed="false" aria-label="Ajouter le jabador ' + nom + ' à ma sélection">' + PLUS_ICON + "</button>"
+      : "";
     return (
       '<li class="carte' + (p.disponible ? "" : " est-epuise") + '">' +
-      '<button class="visuel arche" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + p.nom + '">' +
-      visuel(p, n, p.photos[0]) + "</button>" +
-      '<div class="carte-bas"><div><h3>' + p.nom + '</h3><p class="prix">' + euros(p.prix) + "</p></div>" + commande + "</div>" +
+      '<div class="carte-visuel"><button class="visuel arche" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + nom + '">' +
+      visuel(p, n, p.photos[0]) + "</button>" + choisir + "</div>" +
+      '<div class="carte-bas"><div><h3>' + nom + '</h3><p class="prix">' + euros(p.prix) + "</p></div>" + commande + "</div>" +
       "</li>"
     );
   }).join("");
@@ -123,18 +172,85 @@
   if (vedette && nVedette > -1) {
     var pv = PRODUITS[nVedette];
     vedette.innerHTML =
-      '<button class="visuel arche" type="button" data-fiche="' + nVedette + '" aria-label="Voir le jabador ' + pv.nom + '">' +
+      '<button class="visuel arche" type="button" data-fiche="' + nVedette + '" aria-label="Voir le jabador ' + echapper(pv.nom) + '">' +
       visuel(pv, "vedette", pv.photos[0]) + "</button>" +
-      "<figcaption>Jabador " + pv.nom + "<span>" + euros(pv.prix) + "</span></figcaption>";
+      "<figcaption>Jabador " + echapper(pv.nom) + "<span>" + euros(pv.prix) + "</span></figcaption>";
   }
 
-  /* ── Fiche détaillée ── */
+  /* ══════════ Ma sélection ══════════
+     Permet de commander plusieurs modèles dans un seul message. */
+
+  var barre = document.getElementById("selection");
+  var selection = [];
+  try {
+    selection = JSON.parse(localStorage.getItem("selection") || "[]");
+  } catch (e) { /* navigation privée : la sélection ne sera pas mémorisée */ }
+  if (!Array.isArray(selection)) selection = [];
+
+  function produitsChoisis() {
+    return PRODUITS.filter(function (p) { return p.disponible && selection.indexOf(p.slug) > -1; });
+  }
+
+  function estChoisi(p) {
+    return selection.indexOf(p.slug) > -1;
+  }
+
+  function majSelection() {
+    var liste = produitsChoisis();
+    selection = liste.map(function (p) { return p.slug; });
+    try { localStorage.setItem("selection", JSON.stringify(selection)); } catch (e) { /* idem */ }
+
+    document.querySelectorAll("[data-choisir]").forEach(function (b) {
+      var p = PRODUITS[b.dataset.choisir];
+      var choisi = estChoisi(p);
+      b.setAttribute("aria-pressed", choisi);
+      b.setAttribute("aria-label", (choisi ? "Retirer le jabador " + p.nom + " de" : "Ajouter le jabador " + p.nom + " à") + " ma sélection");
+    });
+
+    if (!barre) return;
+    barre.hidden = !liste.length;
+    document.body.classList.toggle("a-selection", liste.length > 0);
+    if (!liste.length) return;
+    var total = liste.reduce(function (somme, p) { return somme + p.prix; }, 0);
+    document.getElementById("selection-compte").textContent = liste.length + (liste.length > 1 ? " jabadors" : " jabador");
+    document.getElementById("selection-noms").textContent = liste.map(function (p) { return p.nom; }).join(", ");
+    var commander = document.getElementById("selection-commander");
+    commander.href = lienWhatsApp(messageSelection(liste));
+    commander.innerHTML = WHATSAPP_ICON + "Commander, " + euros(total);
+  }
+
+  function basculer(p) {
+    var i = selection.indexOf(p.slug);
+    if (i > -1) selection.splice(i, 1);
+    else selection.push(p.slug);
+    majSelection();
+  }
+
+  /* ══════════ Fiche détaillée ══════════ */
+
   var fiche = document.getElementById("fiche");
+  var ouvert = -1;
+
+  function lienModele(p) {
+    return location.href.split("#")[0] + "#jabador-" + p.slug;
+  }
+
+  function actionsFiche(p) {
+    if (!p.disponible) {
+      return '<p class="epuise">Ce modèle est épuisé.</p><a class="btn btn-outline" target="_blank" rel="noopener" href="' +
+        lienWhatsApp("Bonjour, le jabador « " + p.nom + " » sera-t-il de nouveau disponible ?") + '">Demander s\'il revient</a>';
+    }
+    return (
+      '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander sur WhatsApp</a>" +
+      '<button class="btn btn-outline" type="button" data-choisir-fiche>' + (estChoisi(p) ? "Retirer de ma sélection" : "Ajouter à ma sélection") + "</button>"
+    );
+  }
 
   function ouvrirFiche(n) {
     var p = PRODUITS[n];
     var image = document.getElementById("fiche-image");
     var vignettes = document.getElementById("fiche-vignettes");
+    ouvert = n;
 
     document.getElementById("fiche-nom").textContent = "Jabador " + p.nom;
     document.getElementById("fiche-prix").textContent = euros(p.prix);
@@ -155,19 +271,111 @@
       b.setAttribute("aria-current", "true");
     };
 
-    document.getElementById("fiche-actions").innerHTML = p.disponible
-      ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander sur WhatsApp</a>"
-      : '<p class="epuise">Ce modèle est épuisé.</p><a class="btn btn-outline" target="_blank" rel="noopener" href="' +
-        lienWhatsApp("Bonjour, le jabador « " + p.nom + " » sera-t-il de nouveau disponible ?") + '">Demander s\'il revient</a>';
+    /* Mesures, composition, entretien : affichés seulement s'ils sont renseignés. */
+    var details = (BOUTIQUE.mesures || []).slice();
+    if (BOUTIQUE.composition) details.push({ nom: "Composition", valeur: BOUTIQUE.composition });
+    if (BOUTIQUE.entretien) details.push({ nom: "Entretien", valeur: BOUTIQUE.entretien });
+    var blocDetails = document.getElementById("fiche-details");
+    blocDetails.hidden = !details.length;
+    blocDetails.innerHTML = details.map(function (d) {
+      return "<div><dt>" + echapper(d.nom) + "</dt><dd>" + echapper(d.valeur) + "</dd></div>";
+    }).join("");
 
-    fiche.showModal();
+    document.getElementById("fiche-actions").innerHTML = actionsFiche(p);
+    document.getElementById("fiche-partager").textContent = "Partager ce modèle";
+
+    if (!fiche.open) fiche.showModal();
+    history.replaceState(null, "", "#jabador-" + p.slug);
+  }
+
+  /* Un lien qui se termine par #jabador-grenat ouvre directement la fiche du modèle. */
+  function ouvrirDepuisLien() {
+    var m = location.hash.match(/^#jabador-(.+)$/);
+    if (!m) return;
+    var n = PRODUITS.findIndex(function (p) { return p.slug === m[1]; });
+    if (n > -1) ouvrirFiche(n);
   }
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-fiche]");
-    if (b) ouvrirFiche(Number(b.dataset.fiche));
+    if (b) return ouvrirFiche(Number(b.dataset.fiche));
+
+    b = e.target.closest("[data-choisir]");
+    if (b) return basculer(PRODUITS[b.dataset.choisir]);
+
+    if (e.target.closest("[data-vider]")) {
+      selection = [];
+      return majSelection();
+    }
   });
+
   fiche.addEventListener("click", function (e) {
-    if (e.target === fiche || e.target.closest("[data-fermer]")) fiche.close();
+    if (e.target === fiche || e.target.closest("[data-fermer]")) return fiche.close();
+    var p = PRODUITS[ouvert];
+
+    if (e.target.closest("[data-choisir-fiche]")) {
+      basculer(p);
+      document.getElementById("fiche-actions").innerHTML = actionsFiche(p);
+      document.querySelector("[data-choisir-fiche]").focus();
+      return;
+    }
+
+    var partager = e.target.closest("#fiche-partager");
+    if (partager) {
+      var url = lienModele(p);
+      var titre = "Jabador " + p.nom;
+      if (navigator.share) {
+        navigator.share({ title: titre, text: titre + ", " + euros(p.prix), url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          function () { partager.textContent = "Lien copié"; },
+          function () { window.prompt("Copiez ce lien :", url); }
+        );
+      } else {
+        window.prompt("Copiez ce lien :", url);
+      }
+    }
   });
+
+  fiche.addEventListener("close", function () {
+    ouvert = -1;
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+
+  window.addEventListener("hashchange", ouvrirDepuisLien);
+
+  majSelection();
+  ouvrirDepuisLien();
+
+  /* ══════════ Données pour Google ══════════
+     Décrit les modèles (nom, prix, disponibilité) aux moteurs de recherche. */
+
+  var marque = (document.querySelector(".brand") || {}).textContent || "";
+  var base = location.href.split("#")[0];
+  var donnees = document.createElement("script");
+  donnees.type = "application/ld+json";
+  donnees.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: PRODUITS.map(function (p, i) {
+      var produit = {
+        "@type": "Product",
+        name: "Jabador " + p.nom,
+        description: p.description,
+        brand: { "@type": "Brand", name: marque.trim() },
+        url: base + "#jabador-" + p.slug,
+        offers: {
+          "@type": "Offer",
+          price: p.prix,
+          priceCurrency: "EUR",
+          availability: "https://schema.org/" + (p.disponible ? "InStock" : "OutOfStock"),
+        },
+      };
+      if (p.photos.length) {
+        produit.image = p.photos.map(function (photo) { return new URL("images/" + encodeURI(photo), base).href; });
+      }
+      return { "@type": "ListItem", position: i + 1, item: produit };
+    }),
+  });
+  document.head.appendChild(donnees);
 })();
