@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar Brocart, le jabador au féminin</title>
+  <meta name="description" content="Le jabador au féminin : des hauts en brocart pour femme, cousus à la main au Maroc. Taille unique, à porter au quotidien comme pour l'Aïd ou un mariage. Commande par WhatsApp.">
+  <meta property="og:title" content="Dar Brocart, le jabador au féminin">
+  <meta property="og:description" content="Des hauts en brocart pour femme, cousus à la main au Maroc. Taille unique, commande par WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <!-- Image affichée quand le lien du site est partagé (WhatsApp, Instagram, etc.). -->
+  <meta property="og:image" content="images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un jabador en brocart grenat à motifs dorés">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfaf6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+  <a class="skip" href="#modeles">Aller aux modèles</a>
+
+  <aside class="annonce" id="annonce" aria-label="Annonce" hidden></aside>
+
+  <header class="topbar topbar-fixe">
+    <nav class="nav nav-repliable wrap" aria-label="Navigation principale">
+      <a class="brand" href="./">Dar Brocart</a>
+      <button class="nav-bouton" id="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <ul id="menu">
+        <li><a href="#modeles">Modèles</a></li>
+        <li data-sur-mesure><a href="#sur-mesure">Sur mesure</a></li>
+        <li><a href="#fait-main">Fait main</a></li>
+        <li class="nav-large"><a href="#commander">Commander</a></li>
+        <li data-avis hidden><a href="#avis">Avis</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+      <a class="btn btn-outline btn-small nav-cta" data-whatsapp href="#commander">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <svg class="hero-cloth" aria-hidden="true">
+      <defs>
+        <pattern id="hero-brocart" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(1.9)">
+          <g fill="none" stroke="currentColor" stroke-width="0.7">
+            <path d="M20 0C34 10 40 20 40 28C40 36 34 46 20 56C6 46 0 36 0 28C0 20 6 10 20 0Z"/>
+            <path d="M20 9C29 16 33 23 33 28C33 33 29 40 20 47C11 40 7 33 7 28C7 23 11 16 20 9Z"/>
+          </g>
+          <g fill="currentColor">
+            <path d="M20 18c2.500 4 2.500 6.500 0 10c-2.500-3.500-2.500-6 0-10Z M20 38c2.500-4 2.500-6.500 0-10c-2.500 3.500-2.500 6 0 10Z"/>
+            <path d="M0 -2.500l1.600 2.500l-1.600 2.500l-1.600-2.500Z M40 -2.500l1.600 2.500l-1.600 2.500l-1.600-2.500Z M0 53.500l1.600 2.500l-1.600 2.500l-1.600-2.500Z M40 53.500l1.600 2.500l-1.600 2.500l-1.600-2.500Z"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hero-brocart)"/>
+    </svg>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <div class="ornement"><svg viewBox="0 0 40 56" width="20" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 2C32 12 38 21 38 28C38 35 32 44 20 54C8 44 2 35 2 28C2 21 8 12 20 2Z"/><path fill="currentColor" stroke="none" d="M20 16c4 5 4 8 0 12c-4-4-4-7 0-12Zm0 24c4-5 4-8 0-12c-4 4-4 7 0 12Z"/></svg></div>
+        <h1>Le jabador au féminin</h1>
+        <p>Des hauts en brocart pensés pour les femmes, cousus à la main au Maroc. Une taille unique, à porter au quotidien comme les jours de fête.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#modeles">Voir les modèles</a>
+          <a class="btn btn-outline" data-whatsapp href="#commander">Écrire sur WhatsApp</a>
+        </div>
+      </div>
+      <figure class="vedette" id="vedette"></figure>
+    </div>
+  </section>
+
+    <section id="modeles" class="section wrap">
+      <div class="section-head">
+        <h2>Les modèles</h2>
+        <p class="lead">Chaque jabador est vendu seul, sans pantalon, en taille unique. Pour en commander plusieurs, ajoutez-les à votre sélection avec le bouton +.</p>
+      </div>
+      <ul class="grid" id="grille-produits"></ul>
+      <noscript>
+        <p class="notice">Activez JavaScript pour voir les modèles, ou écrivez-nous directement sur WhatsApp.</p>
+      </noscript>
+    </section>
+
+    <section id="porter" class="section band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Comment le porter</h2>
+          <p class="lead">Le jabador se vend seul : à vous de l'accorder à votre façon.</p>
+        </div>
+        <ul class="porter">
+          <li>
+            <h3>Au quotidien</h3>
+            <p>Avec un jean droit ou un pantalon large, les manches légèrement retroussées. Le brocart suffit à habiller la tenue.</p>
+          </li>
+          <li>
+            <h3>Pour sortir</h3>
+            <p>Sur un pantalon fluide ou une jupe longue unie, avec des talons ou des mules.</p>
+          </li>
+          <li>
+            <h3>Les jours de fête</h3>
+            <p>Pour l'Aïd, des fiançailles, un henné ou un mariage : avec un pantalon assorti, une ceinture et vos bijoux.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sur-mesure" class="section wrap" data-sur-mesure>
+      <div class="split mesure">
+        <div>
+          <h2>Un jabador sur mesure</h2>
+          <p>Un mariage, des fiançailles, l'Aïd qui approche ? Si vous avez une couleur ou un tissu en tête, décrivez-nous votre idée.</p>
+          <p>Nous voyons avec l'atelier ce qui est réalisable, puis nous vous répondons sur WhatsApp avec un prix et un délai. Rien n'est lancé sans votre accord.</p>
+        </div>
+        <form class="demande" id="demande" novalidate>
+          <div class="champ">
+            <label for="demande-idee">Votre idée</label>
+            <textarea id="demande-idee" name="idee" rows="4" required aria-describedby="demande-erreur" placeholder="Par exemple : un brocart bleu roi à motifs argentés, pour le mariage de ma sœur"></textarea>
+            <p class="erreur" id="demande-erreur" hidden>Décrivez votre idée en quelques mots pour que nous puissions vous répondre.</p>
+          </div>
+          <div class="champ">
+            <label for="demande-couleur">Couleur ou tissu souhaité <span>facultatif</span></label>
+            <input id="demande-couleur" name="couleur" type="text" autocomplete="off">
+          </div>
+          <div class="champ-duo">
+            <div class="champ">
+              <label for="demande-taille">Votre taille habituelle <span>facultatif</span></label>
+              <input id="demande-taille" name="taille" type="text" autocomplete="off" placeholder="Par exemple : 40, ou M">
+            </div>
+            <div class="champ">
+              <label for="demande-date">Pour quelle date ? <span>facultatif</span></label>
+              <input id="demande-date" name="date" type="text" autocomplete="off" placeholder="Par exemple : mi-juin">
+            </div>
+          </div>
+          <details class="mes-mesures">
+            <summary>Ajouter mes mesures <span>facultatif</span></summary>
+            <div class="mes-mesures-in">
+              <svg class="schema" viewBox="0 0 300 380" role="img" aria-label="Schéma : 1, tour de poitrine ; 2, longueur de l'épaule au bas ; 3, longueur de la manche">
+                <path d="M126 38C114 40 104 43 96 48Q62 108 36 186L78 206Q92 160 106 126C108 152 110 176 112 196C104 250 86 304 72 348Q150 364 228 348C214 304 196 250 188 196C190 176 192 152 194 126Q208 160 222 206L264 186Q238 108 204 48C196 43 186 40 174 38Q150 60 126 38Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5">
+                  <path d="M108 138H192"/>
+                  <path d="M128 60V350"/>
+                  <path d="M206 52L246 190"/>
+                </g>
+                <g class="schema-num">
+                  <circle cx="170" cy="138" r="15"/><text x="170" y="145">1</text>
+                  <circle cx="128" cy="250" r="15"/><text x="128" y="257">2</text>
+                  <circle cx="228" cy="124" r="15"/><text x="228" y="131">3</text>
+                </g>
+              </svg>
+              <div class="mes-mesures-champs">
+                <div class="champ">
+                  <label for="demande-poitrine">1. Tour de poitrine <span>en cm</span></label>
+                  <input id="demande-poitrine" name="poitrine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-poitrine">
+                  <p class="aide" id="aide-poitrine">À l'endroit le plus fort, sans serrer le mètre.</p>
+                </div>
+                <div class="champ">
+                  <label for="demande-longueur">2. Longueur souhaitée <span>en cm</span></label>
+                  <input id="demande-longueur" name="longueur" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-longueur">
+                  <p class="aide" id="aide-longueur">De l'épaule jusqu'à l'endroit où le jabador doit s'arrêter.</p>
+                </div>
+                <div class="champ">
+                  <label for="demande-manche">3. Longueur de manche <span>en cm</span></label>
+                  <input id="demande-manche" name="manche" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-manche">
+                  <p class="aide" id="aide-manche">De l'épaule au poignet, le bras légèrement plié.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+          <div class="champ">
+            <label for="demande-prenom">Votre prénom <span>facultatif</span></label>
+            <input id="demande-prenom" name="prenom" type="text" autocomplete="given-name">
+          </div>
+          <button class="btn btn-primary" type="submit">Envoyer ma demande sur WhatsApp</button>
+          <p class="aide" id="demande-etat" role="status">Votre demande s'ouvre dans WhatsApp, déjà rédigée. Vous pouvez la relire avant de l'envoyer.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="fait-main" class="section band">
+      <div class="wrap split atelier">
+        <div class="etoffe arche" aria-hidden="true">
+          <svg preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="etoffe-brocart" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(1.5)">
+                <rect width="40" height="56" fill="#1d4539"/>
+                <g fill="none" stroke="#c9a45c" stroke-width="1.1" opacity=".55">
+                  <path d="M20 0C34 10 40 20 40 28C40 36 34 46 20 56C6 46 0 36 0 28C0 20 6 10 20 0Z"/>
+                  <path d="M20 9C29 16 33 23 33 28C33 33 29 40 20 47C11 40 7 33 7 28C7 23 11 16 20 9Z" opacity=".6"/>
+                </g>
+                <g fill="#c9a45c" opacity=".9">
+                  <path d="M20 17c3 4 3 7 0 11c-3-4-3-7 0-11Z M20 39c3-4 3-7 0-11c-3 4-3 7 0 11Z M11 28c4-3 6-3 9 0c-3 3-5 3-9 0Z M29 28c-4-3-6-3-9 0c3 3 5 3 9 0Z"/>
+                  <path d="M0 -3l2 3l-2 3l-2-3Z M40 -3l2 3l-2 3l-2-3Z M0 53l2 3l-2 3l-2-3Z M40 53l2 3l-2 3l-2-3Z"/>
+                </g>
+              </pattern>
+              <linearGradient id="etoffe-reflet" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#etoffe-brocart)"/>
+            <rect width="100%" height="100%" fill="url(#etoffe-reflet)"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Faits à la main, importés sans intermédiaire</h2>
+          <p>Nos jabadors sont confectionnés à la main au Maroc. Nous les commandons directement à l'atelier et les rapportons nous-mêmes : personne ne s'intercale entre la couturière et vous.</p>
+          <p>Le brocart est un tissu épais dont le motif est tissé dans l'étoffe, pas imprimé dessus. C'est ce qui lui donne son relief et ses reflets.</p>
+          <dl class="facts">
+          <div><dt>Fabrication</dt><dd>À la main, au Maroc</dd></div>
+          <div><dt>Tissu</dt><dd>Brocart</dd></div>
+          <div><dt>Pièce</dt><dd>Le haut uniquement</dd></div>
+            <div><dt>Coupe</dt><dd>Femme, taille unique</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="commander" class="section wrap">
+      <div class="section-head">
+        <h2>Commander par WhatsApp</h2>
+        <p class="lead">Pas de compte à créer ni de paiement en ligne : la commande se fait par message.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>Choisissez un modèle</strong> et appuyez sur « Commander ». Pour plusieurs modèles, ajoutez-les à votre sélection.</li>
+        <li><strong>WhatsApp s'ouvre</strong> avec un message déjà écrit. Il vous reste à l'envoyer.</li>
+        <li><strong>Nous vous répondons</strong> pour confirmer la disponibilité, la livraison et le paiement.</li>
+        <li><strong>Votre jabador est expédié</strong> dès la commande confirmée.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-primary" data-whatsapp href="#commander">Écrire sur WhatsApp</a>
+        <a class="btn btn-outline" data-instagram hidden href="#commander">Écrire sur Instagram</a>
+      </div>
+    </section>
+
+    <section id="avis" class="section band" data-avis hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ce qu'en disent nos clientes</h2>
+        </div>
+        <ul class="avis" id="liste-avis"></ul>
+      </div>
+    </section>
+
+    <section id="questions" class="section wrap narrow">
+      <div class="section-head">
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+      <details>
+        <summary>La taille unique me conviendra-t-elle ?</summary>
+        <p>Tous nos jabadors sont en taille unique. Si vous hésitez, indiquez-nous votre taille habituelle sur WhatsApp : nous vous dirons si la coupe vous ira avant que vous ne commandiez.</p>
+      </details>
+      <details data-sur-mesure>
+        <summary>Puis-je demander un modèle sur mesure ?</summary>
+        <p>Oui. Décrivez votre idée dans la rubrique <a href="#sur-mesure">Sur mesure</a> : nous vous répondons sur WhatsApp avec ce qui est réalisable, un prix et un délai.</p>
+      </details>
+      <details>
+        <summary>Le pantalon est-il inclus ?</summary>
+        <p>Non. Nous vendons uniquement le haut du jabador.</p>
+      </details>
+      <details>
+        <summary>Comment se passe le paiement ?</summary>
+        <p>Nous convenons du paiement avec vous sur WhatsApp, au moment de confirmer la commande.</p>
+      </details>
+      <details>
+        <summary>Quels sont les délais et les frais de livraison ?</summary>
+        <p>Ils dépendent de votre adresse. Nous vous les indiquons sur WhatsApp avant que vous ne validiez la commande.</p>
+      </details>
+      <details>
+        <summary>Puis-je retourner un article ?</summary>
+        <p>Oui. Vous avez 14 jours après réception pour changer d'avis et nous renvoyer l'article, non porté et dans son état d'origine. Le détail est dans nos <a href="conditions-de-vente.html">conditions de vente</a>.</p>
+      </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="footer-marque">
+        <a class="brand" href="./">Dar Brocart</a>
+        <p>Le jabador au féminin, en brocart cousu à la main au Maroc.</p>
+      </div>
+      <nav aria-label="Boutique">
+        <h2>Boutique</h2>
+        <ul>
+          <li><a href="#modeles">Modèles</a></li>
+          <li data-sur-mesure><a href="#sur-mesure">Sur mesure</a></li>
+          <li><a href="#commander">Commander</a></li>
+          <li><a href="#questions">Questions fréquentes</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a data-whatsapp href="#commander">WhatsApp</a></li>
+          <li><a data-instagram hidden href="#commander">Instagram</a></li>
+          <li><a data-email hidden href="#commander">E-mail</a></li>
+          <li><a href="conditions-de-vente.html">Conditions de vente</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ornement"><svg viewBox="0 0 40 56" width="20" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 2C32 12 38 21 38 28C38 35 32 44 20 54C8 44 2 35 2 28C2 21 8 12 20 2Z"/><path fill="currentColor" stroke="none" d="M20 16c4 5 4 8 0 12c-4-4-4-7 0-12Zm0 24c4-5 4-8 0-12c-4 4-4 7 0 12Z"/></svg></div>
+  <a class="flottant" data-whatsapp href="#commander" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.8" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path stroke-width="2.6" d="M9 8.6c0 3.4 2.6 6 6 6"/></svg>
+  </a>
+  </footer>
+
+  <div class="selection" id="selection" role="region" aria-label="Ma sélection" hidden>
+    <div class="wrap selection-in">
+      <p aria-live="polite"><strong id="selection-compte"></strong> <span id="selection-noms"></span></p>
+      <button class="lien" type="button" data-vider>Vider</button>
+      <a class="btn btn-primary btn-small" id="selection-commander" target="_blank" rel="noopener" href="#commander">Commander</a>
+    </div>
+  </div>
+
+  <dialog id="fiche" aria-labelledby="fiche-nom">
+    <button class="close" type="button" data-fermer aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="fiche-in">
+      <div class="fiche-visuel">
+        <button class="voisin voisin-avant" type="button" data-photo-pas="-1" aria-label="Photo précédente" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="voisin voisin-apres" type="button" data-photo-pas="1" aria-label="Photo suivante" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="visuel" id="fiche-image"></div>
+        <div class="vignettes" id="fiche-vignettes"></div>
+      </div>
+      <div class="fiche-texte">
+        <h2 id="fiche-nom" tabindex="-1"></h2>
+        <p class="prix" id="fiche-prix"></p>
+        <p id="fiche-description"></p>
+        <p class="muted">Haut seul, taille unique, cousu à la main au Maroc.</p>
+        <dl class="facts fiche-details" id="fiche-details" hidden></dl>
+        <div class="actions" id="fiche-actions"></div>
+        <button class="lien" type="button" id="fiche-partager">Partager ce modèle</button>
+        <input class="fiche-lien" id="fiche-lien" type="text" readonly hidden aria-label="Lien de ce modèle">
+      </div>
+    </div>
+    <div class="fiche-autres" id="fiche-autres" hidden>
+      <h3>Les autres modèles</h3>
+      <ul class="autres" id="fiche-autres-liste"></ul>
+    </div>
+  </dialog>
+
+  <script src="js/produits.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
