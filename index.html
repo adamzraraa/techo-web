@@ -28,8 +28,9 @@
       <a class="brand" href="./">Dar Brocart</a>
       <ul>
         <li><a href="#modeles">Modèles</a></li>
+        <li data-sur-mesure><a href="#sur-mesure">Sur mesure</a></li>
         <li><a href="#fait-main">Fait main</a></li>
-        <li><a href="#commander">Commander</a></li>
+        <li class="nav-large"><a href="#commander">Commander</a></li>
         <li data-avis hidden><a href="#avis">Avis</a></li>
         <li><a href="#questions">Questions</a></li>
       </ul>
@@ -77,6 +78,43 @@
       <noscript>
         <p class="notice">Activez JavaScript pour voir les modèles, ou écrivez-nous directement sur WhatsApp.</p>
       </noscript>
+    </section>
+
+    <section id="sur-mesure" class="section wrap" data-sur-mesure>
+      <div class="split mesure">
+        <div>
+          <h2>Un jabador sur mesure</h2>
+          <p>Vous avez une couleur, un tissu ou une occasion en tête ? Décrivez-nous votre idée.</p>
+          <p>Nous voyons avec l'atelier ce qui est réalisable, puis nous vous répondons sur WhatsApp avec un prix et un délai. Rien n'est lancé sans votre accord.</p>
+        </div>
+        <form class="demande" id="demande" novalidate>
+          <div class="champ">
+            <label for="demande-idee">Votre idée</label>
+            <textarea id="demande-idee" name="idee" rows="4" required aria-describedby="demande-erreur" placeholder="Par exemple : un brocart bleu roi à motifs argentés, manches trois-quarts"></textarea>
+            <p class="erreur" id="demande-erreur" hidden>Décrivez votre idée en quelques mots pour que nous puissions vous répondre.</p>
+          </div>
+          <div class="champ">
+            <label for="demande-couleur">Couleur ou tissu souhaité <span>facultatif</span></label>
+            <input id="demande-couleur" name="couleur" type="text" autocomplete="off">
+          </div>
+          <div class="champ-duo">
+            <div class="champ">
+              <label for="demande-taille">Votre taille habituelle <span>facultatif</span></label>
+              <input id="demande-taille" name="taille" type="text" autocomplete="off" placeholder="Par exemple : 40, ou M">
+            </div>
+            <div class="champ">
+              <label for="demande-date">Pour quelle date ? <span>facultatif</span></label>
+              <input id="demande-date" name="date" type="text" autocomplete="off" placeholder="Par exemple : mi-juin">
+            </div>
+          </div>
+          <div class="champ">
+            <label for="demande-prenom">Votre prénom <span>facultatif</span></label>
+            <input id="demande-prenom" name="prenom" type="text" autocomplete="given-name">
+          </div>
+          <button class="btn btn-primary" type="submit">Envoyer ma demande sur WhatsApp</button>
+          <p class="aide" id="demande-etat" role="status">Votre demande s'ouvre dans WhatsApp, déjà rédigée. Vous pouvez la relire avant de l'envoyer.</p>
+        </form>
+      </div>
     </section>
 
     <section id="fait-main" class="section band">
@@ -129,6 +167,10 @@
       <details>
         <summary>La taille unique me conviendra-t-elle ?</summary>
         <p>Tous nos jabadors sont en taille unique. Si vous hésitez, indiquez-nous votre taille habituelle sur WhatsApp : nous vous dirons si la coupe vous ira avant que vous ne commandiez.</p>
+      </details>
+      <details data-sur-mesure>
+        <summary>Puis-je demander un modèle sur mesure ?</summary>
+        <p>Oui. Décrivez votre idée dans la rubrique <a href="#sur-mesure">Sur mesure</a> : nous vous répondons sur WhatsApp avec ce qui est réalisable, un prix et un délai.</p>
       </details>
       <details>
         <summary>Le pantalon est-il inclus ?</summary>

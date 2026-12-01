@@ -461,6 +461,48 @@ body.a-selection .flottant { display: none; }
   color: var(--or-fonce);
 }
 
+/* ── Sur mesure ── */
+.mesure { align-items: start; }
+.demande {
+  display: grid;
+  gap: 1.6rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--ecru);
+  border: var(--filet);
+}
+.champ { display: grid; gap: 0.45rem; }
+.champ-duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.6rem 1.5rem;
+}
+.champ label { font: 600 1.3rem/1.2 var(--titre); }
+.champ label span {
+  margin-left: 0.4rem;
+  font: 400 0.875rem/1 var(--texte);
+  letter-spacing: 0.04em;
+  color: var(--encre-douce);
+}
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(38 34 28 / 0.28);
+  border-radius: 4px;
+  background: var(--ivoire);
+  color: var(--encre);
+  font: 400 1rem/1.5 var(--texte);
+}
+.champ textarea { resize: vertical; min-height: 6.5rem; }
+.champ ::placeholder { color: #8d867a; opacity: 1; }
+.champ input:hover,
+.champ textarea:hover { border-color: var(--sapin); }
+.champ [aria-invalid="true"] { border-color: #a3261c; }
+.erreur { margin: 0; font-size: 0.9375rem; color: #a3261c; }
+.aide { margin: 0; font-size: 0.9375rem; color: var(--encre-douce); }
+.demande .btn { justify-self: start; }
+.faq a { color: var(--sapin); text-underline-offset: 0.25em; }
+
 /* ── Fait main ── */
 .band { background: var(--sauge); }
 .split {
@@ -639,6 +681,18 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
   .selection p span { display: none; }
   .selection strong { font-size: 1.1rem; margin-right: 0; }
   .fiche-texte .actions .btn { flex: 1 1 100%; }
+  .demande .btn { justify-self: stretch; padding-inline: 1rem; }
+  /* Le menu tient sur une ligne ; s'il déborde, il défile au doigt. */
+  .nav-large { display: none; }
+  .nav ul {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav ul::-webkit-scrollbar { display: none; }
   .selection .btn { padding-inline: 1rem; }
 }
 

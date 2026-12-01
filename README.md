@@ -11,6 +11,7 @@ Tout se passe dans **`js/produits.js`** :
 - `whatsapp` : votre numéro au format international, sans `+` ni espaces (`33612345678` pour le 06 12 34 56 78).
 - `instagram` et `email` : facultatifs, laissez `""` pour les masquer.
 - `PRODUITS` : un bloc par modèle, avec son nom, sa description, son prix et `disponible: true` ou `false` (un modèle à `false` s'affiche « Épuisé »).
+- `surMesure` : `true` affiche la rubrique « Sur mesure », `false` la masque.
 - `mesures`, `composition`, `entretien` : s'affichent dans la fiche de chaque modèle dès qu'ils sont remplis.
 - `AVIS` : les avis de clientes. La rubrique « Avis » reste cachée tant que la liste est vide.
 
@@ -18,6 +19,7 @@ Tout se passe dans **`js/produits.js`** :
 
 - **Un lien par modèle.** Dans la fiche d'un modèle, « Partager ce modèle » donne un lien qui ouvre directement ce jabador (il se termine par `#jabador-grenat`, par exemple). Pratique pour une story ou un message.
 - **Commande de plusieurs modèles.** Le bouton + ajoute un modèle à la sélection ; la barre en bas de l'écran envoie toute la sélection dans un seul message WhatsApp, avec le total.
+- **Demande sur mesure.** Un formulaire (idée, couleur ou tissu, taille, date, prénom) rédige un message WhatsApp que la cliente n'a plus qu'à envoyer. Rien n'est stocké sur le site.
 - **Aperçu de partage.** Quand le lien du site est partagé, l'image `images/partage.jpg` s'affiche avec le titre et la description.
 
 ### Ajouter les photos

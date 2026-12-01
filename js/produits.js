@@ -17,6 +17,9 @@ const BOUTIQUE = {
   // Adresse e-mail de contact. Laissez "" pour masquer le lien.
   email: "",
 
+  // Rubrique « Sur mesure » : true pour l'afficher, false pour la masquer.
+  surMesure: true,
+
   // Mesures du jabador (taille unique), affichées dans la fiche de chaque modèle.
   // Laissez [] tant que vous ne les avez pas. Exemple :
   //   mesures: [

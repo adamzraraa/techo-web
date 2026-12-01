@@ -137,6 +137,47 @@
     document.querySelectorAll("[data-avis]").forEach(function (el) { el.hidden = false; });
   }
 
+  /* ══════════ Demande sur mesure ══════════
+     Le formulaire rédige un message WhatsApp ; rien n'est envoyé ailleurs. */
+
+  var demande = document.getElementById("demande");
+  if (BOUTIQUE.surMesure === false) {
+    document.querySelectorAll("[data-sur-mesure]").forEach(function (el) { el.hidden = true; });
+  } else if (demande) {
+    var idee = demande.elements.idee;
+    var erreur = document.getElementById("demande-erreur");
+
+    idee.addEventListener("input", function () {
+      erreur.hidden = true;
+      idee.removeAttribute("aria-invalid");
+    });
+
+    demande.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (nom) { return demande.elements[nom].value.trim(); };
+      if (!v("idee")) {
+        erreur.hidden = false;
+        idee.setAttribute("aria-invalid", "true");
+        idee.focus();
+        return;
+      }
+      var lignes = ["Bonjour, je souhaite un jabador sur mesure.", "Mon idée : " + v("idee")];
+      if (v("couleur")) lignes.push("Couleur ou tissu : " + v("couleur"));
+      if (v("taille")) lignes.push("Ma taille habituelle : " + v("taille"));
+      if (v("date")) lignes.push("Pour : " + v("date"));
+      if (v("prenom")) lignes.push("Mon prénom : " + v("prenom"));
+
+      var lien = document.createElement("a");
+      lien.href = lienWhatsApp(lignes.join("\n"));
+      lien.target = "_blank";
+      lien.rel = "noopener";
+      document.body.appendChild(lien);
+      lien.click();
+      lien.remove();
+      document.getElementById("demande-etat").textContent = "WhatsApp s'est ouvert avec votre demande. Il vous reste à appuyer sur « Envoyer ».";
+    });
+  }
+
   /* ══════════ Grille des modèles ══════════ */
 
   var grille = document.getElementById("grille-produits");
