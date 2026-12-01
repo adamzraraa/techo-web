@@ -183,14 +183,24 @@
       if (v("date")) lignes.push("Pour : " + v("date"));
       if (v("prenom")) lignes.push("Mon prénom : " + v("prenom"));
 
+      var url = lienWhatsApp(lignes.join("\n"));
       var lien = document.createElement("a");
-      lien.href = lienWhatsApp(lignes.join("\n"));
+      lien.href = url;
       lien.target = "_blank";
       lien.rel = "noopener";
       document.body.appendChild(lien);
       lien.click();
       lien.remove();
-      document.getElementById("demande-etat").textContent = "WhatsApp s'est ouvert avec votre demande. Il vous reste à appuyer sur « Envoyer ».";
+      /* Certains navigateurs bloquent l'ouverture automatique : on laisse un lien à toucher. */
+      var etat = document.getElementById("demande-etat");
+      etat.textContent = "Votre demande est prête. Si WhatsApp ne s'est pas ouvert, ";
+      var secours = document.createElement("a");
+      secours.href = url;
+      secours.target = "_blank";
+      secours.rel = "noopener";
+      secours.textContent = "ouvrez-le ici";
+      etat.appendChild(secours);
+      etat.appendChild(document.createTextNode(", puis appuyez sur « Envoyer »."));
     });
   }
 
@@ -313,6 +323,11 @@
   var fiche = document.getElementById("fiche");
   var ouvert = -1;
 
+  /* Met à jour l'adresse affichée sans recharger la page. */
+  function adresse(url) {
+    try { history.replaceState(null, "", url); } catch (e) { /* refusé par certains navigateurs intégrés */ }
+  }
+
   function lienModele(p) {
     return location.href.split("#")[0] + "#jabador-" + p.slug;
   }
@@ -365,9 +380,10 @@
 
     document.getElementById("fiche-actions").innerHTML = actionsFiche(p);
     document.getElementById("fiche-partager").textContent = "Partager ce modèle";
+    document.getElementById("fiche-lien").hidden = true;
 
     if (!fiche.open) fiche.showModal();
-    history.replaceState(null, "", "#jabador-" + p.slug);
+    adresse("#jabador-" + p.slug);
   }
 
   /* Un lien qui se termine par #jabador-grenat ouvre directement la fiche du modèle. */
@@ -413,15 +429,25 @@
     if (partager) {
       var url = lienModele(p);
       var titre = "Jabador " + p.nom;
+      var champ = document.getElementById("fiche-lien");
+      /* Dernier recours : afficher le lien pour qu'il soit copié à la main. */
+      var montrerLien = function () {
+        champ.value = url;
+        champ.hidden = false;
+        champ.focus();
+        champ.select();
+      };
+      var copier = function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return montrerLien();
+        navigator.clipboard.writeText(url).then(function () { partager.textContent = "Lien copié"; }, montrerLien);
+      };
       if (navigator.share) {
-        navigator.share({ title: titre, text: titre + ", " + euros(p.prix), url: url }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(
-          function () { partager.textContent = "Lien copié"; },
-          function () { window.prompt("Copiez ce lien :", url); }
-        );
+        navigator.share({ title: titre, text: titre + ", " + euros(p.prix), url: url }).catch(function (err) {
+          /* « AbortError » : la cliente a refermé le menu de partage, il n'y a rien à faire. */
+          if (!err || err.name !== "AbortError") copier();
+        });
       } else {
-        window.prompt("Copiez ce lien :", url);
+        copier();
       }
     }
   });
@@ -439,7 +465,7 @@
 
   fiche.addEventListener("close", function () {
     ouvert = -1;
-    history.replaceState(null, "", location.pathname + location.search);
+    adresse(location.pathname + location.search);
   });
 
   window.addEventListener("hashchange", ouvrirDepuisLien);

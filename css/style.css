@@ -186,7 +186,7 @@ a { color: inherit; }
 /* ── Barre du haut, qui reste visible en défilant ── */
 .topbar {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 5;
   background: rgb(251 250 246 / 0.9);
   -webkit-backdrop-filter: blur(10px);
@@ -343,8 +343,8 @@ a { color: inherit; }
 /* Bouton WhatsApp flottant, sur téléphone seulement. */
 .flottant {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 6;
   display: none;
   place-items: center;
@@ -506,7 +506,7 @@ button.visuel:hover > * { transform: scale(1.035); }
   display: flex;
   align-items: center;
   gap: 0.5rem 1.5rem;
-  padding-block: 0.8rem;
+  padding-block: 0.8rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
 }
 .selection p {
   flex: 1;
@@ -754,6 +754,18 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 .fiche-details div { padding-block: 0.7rem; }
 .fiche-details dd { font-size: 1.2rem; }
 .fiche-texte .lien { margin-top: 1.25rem; }
+.fiche-lien {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgb(38 34 28 / 0.28);
+  border-radius: 4px;
+  background: var(--ivoire);
+  color: var(--encre);
+  font: 400 0.9375rem/1.4 var(--texte);
+}
+.aide a { color: var(--sapin); text-underline-offset: 0.25em; }
 .close {
   position: absolute;
   top: 0.75rem;

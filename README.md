@@ -37,7 +37,8 @@ Tant qu'un modèle n'a pas de photo, une illustration de jabador dans ses couleu
 ## À compléter avant la mise en ligne
 
 - Le nom de la marque : « Dar Brocart » est provisoire. Il apparaît dans `index.html`, `mentions-legales.html` et `404.html`.
-- Le numéro WhatsApp, les prix et les modèles dans `js/produits.js`.
+- Le numéro WhatsApp (celui du fichier est fictif), les prix et les modèles dans `js/produits.js`.
+- Le bandeau « Aperçu du site en préparation » : videz `annonce` dans `js/produits.js` (`annonce: ""`).
 - Les passages surlignés de `mentions-legales.html`.
 - Les réponses de la rubrique « Questions fréquentes » dans `index.html` (paiement, livraison, retours).
 - À la mise en ligne : indiquer l'adresse définitive du site dans `index.html` pour l'image de partage (`og:image` doit être une adresse complète, en `https://`), puis remplacer `images/partage.jpg` par une vraie photo si vous le souhaitez (1200 × 630 pixels).

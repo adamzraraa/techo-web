@@ -9,7 +9,8 @@
 const BOUTIQUE = {
   // Numéro WhatsApp au format international, sans « + », sans espaces.
   // Exemple pour le 06 12 34 56 78 en France : "33612345678"
-  whatsapp: "33600000000",
+  // (Le numéro ci-dessous est un numéro fictif, à remplacer par le vôtre.)
+  whatsapp: "33639980000",
 
   // Nom du compte Instagram, sans le « @ ». Laissez "" pour masquer le lien.
   instagram: "",
@@ -19,7 +20,7 @@ const BOUTIQUE = {
 
   // Bandeau d'annonce tout en haut du site (une phrase courte).
   // Laissez "" pour ne rien afficher. Exemple : "Nouveaux modèles disponibles"
-  annonce: "",
+  annonce: "Aperçu du site en préparation : le nom, les modèles et les prix sont provisoires.",
 
   // Rubrique « Sur mesure » : true pour l'afficher, false pour la masquer.
   surMesure: true,
