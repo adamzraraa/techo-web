@@ -20,6 +20,7 @@
     m.couleurs = { fond: (m.couleurs && m.couleurs.fond) || "#5e1429", motif: (m.couleurs && m.couleurs.motif) || "#c9a45c" };
     if (m.disponible === undefined) m.disponible = true;
     if (typeof m.prix !== "number" || !(m.prix >= 0)) m.prix = null; /* prix absent : « Prix sur demande » */
+    if (!/^https:\/\//.test(m.lienPaiement || "")) m.lienPaiement = ""; /* seul un lien sécurisé est accepté */
   }
 
   /* ══════════ Outils ══════════ */
@@ -377,6 +378,7 @@
     }
     return (
       '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander sur WhatsApp</a>" +
+      (p.lienPaiement ? '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + echapper(p.lienPaiement) + '">Payer par carte</a>' : "") +
       '<button class="btn btn-outline" type="button" data-choisir-fiche>' + (estChoisi(p) ? "Retirer de ma sélection" : "Ajouter à ma sélection") + "</button>"
     );
   }
@@ -616,4 +618,36 @@
     observateur.observe(el);
   });
   document.documentElement.classList.add("anime");
+})();
+
+/* ══════════ Menu sur téléphone ══════════
+   Le bouton « Menu » déplie les rubriques sous la barre du haut. */
+(function () {
+  "use strict";
+
+  var bouton = document.getElementById("menu-bouton");
+  if (!bouton) return;
+  var nav = bouton.closest(".nav");
+  var libelle = bouton.querySelector("span");
+
+  function regler(ouvert) {
+    nav.classList.toggle("ouvert", ouvert);
+    bouton.setAttribute("aria-expanded", ouvert);
+    libelle.textContent = ouvert ? "Fermer" : "Menu";
+  }
+
+  bouton.addEventListener("click", function () {
+    regler(!nav.classList.contains("ouvert"));
+  });
+  /* Le menu se referme quand on choisit une rubrique, qu'on touche ailleurs ou qu'on appuie sur Échap. */
+  document.addEventListener("click", function (e) {
+    if (!nav.classList.contains("ouvert")) return;
+    if (e.target.closest("#menu a") || !e.target.closest(".nav")) regler(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("ouvert")) {
+      regler(false);
+      bouton.focus();
+    }
+  });
 })();

@@ -20,16 +20,21 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className += " js";</script>
 </head>
 <body>
   <a class="skip" href="#modeles">Aller aux modèles</a>
 
   <aside class="annonce" id="annonce" aria-label="Annonce" hidden></aside>
 
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Navigation principale">
+  <header class="topbar topbar-fixe">
+    <nav class="nav nav-repliable wrap" aria-label="Navigation principale">
       <a class="brand" href="./">Dar Brocart</a>
-      <ul>
+      <button class="nav-bouton" id="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <ul id="menu">
         <li><a href="#modeles">Modèles</a></li>
         <li data-sur-mesure><a href="#sur-mesure">Sur mesure</a></li>
         <li><a href="#fait-main">Fait main</a></li>
@@ -213,7 +218,7 @@
       </details>
       <details>
         <summary>Puis-je retourner un article ?</summary>
-        <p>Oui. Vous avez 14 jours après réception pour changer d'avis et nous renvoyer l'article, non porté et dans son état d'origine.</p>
+        <p>Oui. Vous avez 14 jours après réception pour changer d'avis et nous renvoyer l'article, non porté et dans son état d'origine. Le détail est dans nos <a href="conditions-de-vente.html">conditions de vente</a>.</p>
       </details>
       </div>
     </section>
@@ -240,6 +245,7 @@
           <li><a data-whatsapp href="#commander">WhatsApp</a></li>
           <li><a data-instagram hidden href="#commander">Instagram</a></li>
           <li><a data-email hidden href="#commander">E-mail</a></li>
+          <li><a href="conditions-de-vente.html">Conditions de vente</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>

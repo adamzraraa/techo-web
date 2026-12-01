@@ -31,6 +31,7 @@ Un bloc `{ ... }` par modèle dans `PRODUITS` :
 | `prix` | Le prix en euros, sans le symbole. Sans prix, le site affiche « Prix sur demande ». |
 | `disponible` | `false` affiche le modèle comme « Épuisé ». |
 | `nouveau` | `true` ajoute l'étiquette « Nouveau ». |
+| `lienPaiement` | L'adresse d'un lien de paiement par carte créé pour ce modèle (un lien de paiement Stripe, par exemple). Le bouton « Payer par carte » apparaît alors dans sa fiche. |
 | `ancienPrix` | Affiche l'ancien prix barré à côté du nouveau, pour une promotion. |
 | `photos` | Les fichiers placés dans le dossier `images/`. La première est la photo principale. |
 | `couleurs` | Sert à dessiner l'illustration tant qu'il n'y a pas de photo. |
@@ -50,14 +51,16 @@ Dans la fiche d'un modèle, les photos sont montrées en entier, avec des vignet
 - **Un lien par modèle.** « Partager ce modèle » donne un lien qui ouvre directement la fiche (il se termine par `#jabador-grenat`, par exemple).
 - **Pastilles de couleur.** Dans l'en-tête, elles font défiler les modèles disponibles dans le grand cadre.
 - **Aperçu de partage.** Quand le lien du site est partagé, l'image `images/partage.jpg` s'affiche avec le titre et la description.
+- **Menu sur téléphone.** La barre du haut reste visible et les rubriques se rangent derrière un bouton « Menu ».
+- **Effets au défilement.** Les blocs montent en place en entrant dans l'écran, sauf si la personne a demandé à réduire les animations.
 - **Page introuvable.** `404.html` s'affiche quand un lien est erroné, si l'hébergeur le prend en charge.
 
 ## À compléter avant la mise en ligne
 
-- Le nom de la marque : « Dar Brocart » est provisoire. Il apparaît dans `index.html`, `mentions-legales.html` et `404.html`.
+- Le nom de la marque : « Dar Brocart » est provisoire. Il apparaît dans `index.html`, `mentions-legales.html`, `conditions-de-vente.html` et `404.html`.
 - Le numéro WhatsApp, les modèles et les prix dans `js/produits.js`.
 - Le bandeau « Aperçu du site en préparation » : videz `annonce` (`annonce: ""`).
-- Les passages surlignés de `mentions-legales.html`.
+- Les passages surlignés de `mentions-legales.html` et de `conditions-de-vente.html`. Les conditions de vente sont un modèle : relisez-les et faites-les vérifier si vous avez un doute.
 - Les réponses de la rubrique « Questions fréquentes » dans `index.html` (paiement, livraison, retours).
 - L'adresse définitive du site dans `index.html`, pour l'image de partage : `og:image` doit être une adresse complète, en `https://`.
 

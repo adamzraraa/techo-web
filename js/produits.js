@@ -56,6 +56,9 @@ const AVIS = [];
   prix         Le prix en euros, sans le symbole.
   disponible   true = en vente, false = affiché « Épuisé ».
   nouveau      Facultatif. Ajoutez  nouveau: true,  pour afficher l'étiquette « Nouveau ».
+  lienPaiement Facultatif. L'adresse d'un lien de paiement par carte créé pour ce modèle
+               (par exemple un lien de paiement Stripe, qui commence par https://).
+               Le bouton « Payer par carte » apparaît alors dans la fiche du modèle.
   ancienPrix   Facultatif. Ajoutez  ancienPrix: 109,  pour afficher l'ancien prix barré
                à côté du nouveau (pour une promotion).
   couleurs     Sert seulement à dessiner l'illustration tant qu'il n'y a pas de photo.

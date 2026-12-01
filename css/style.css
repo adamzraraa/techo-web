@@ -157,6 +157,7 @@ a { color: inherit; }
   box-shadow: inset 0 0 0 3px var(--sapin-nuit), inset 0 0 0 4px rgb(201 164 92 / 0.9);
 }
 .nav-cta { flex: none; }
+.nav-bouton { display: none; }
 .btn-outline { border-color: var(--sapin); color: var(--sapin); background: transparent; }
 .btn-outline:hover { background: var(--sapin); color: var(--ivoire); }
 
@@ -866,6 +867,60 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
     scrollbar-width: none;
   }
   .nav ul::-webkit-scrollbar { display: none; }
+
+  /* Page d'accueil : la barre reste visible et les rubriques se rangent derrière « Menu ». */
+  .js .topbar-fixe { position: sticky; }
+  .js .nav-repliable {
+    position: relative;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.65rem;
+  }
+  .js .nav-repliable .brand { margin-right: 0; }
+  .js .nav-repliable .nav-bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--sapin);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sapin);
+    font: 500 0.9375rem/1.2 var(--texte);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .js .nav-repliable .nav-bouton[aria-expanded="true"] { background: var(--sapin); color: var(--ivoire); }
+  .js .nav-repliable ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--gouttiere));
+    right: calc(-1 * var(--gouttiere));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    padding: 0.25rem var(--gouttiere) 1rem;
+    background: var(--ivoire);
+    border-top: var(--filet);
+    border-bottom: 1px solid var(--or);
+    box-shadow: 0 24px 40px -24px rgb(38 34 28 / 0.35);
+  }
+  .js .nav-repliable.ouvert ul { display: flex; animation: deplier 0.25s ease-out; }
+  .js .nav-repliable .nav-large { display: block; }
+  .js .nav-repliable li + li { border-top: var(--filet); }
+  .js .nav-repliable li a {
+    display: block;
+    padding-block: 0.85rem;
+    border-bottom: 0;
+    font: 500 1.5rem/1.2 var(--titre);
+    letter-spacing: 0;
+  }
   .selection .btn { padding-inline: 1rem; }
 }
 
@@ -950,4 +1005,11 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 }
 @keyframes derive {
   to { translate: 0 14%; }
+}
+
+@keyframes deplier {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .nav-repliable.ouvert ul { animation: none; }
 }
