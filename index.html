@@ -138,6 +138,41 @@
               <input id="demande-date" name="date" type="text" autocomplete="off" placeholder="Par exemple : mi-juin">
             </div>
           </div>
+          <details class="mes-mesures">
+            <summary>Ajouter mes mesures <span>facultatif</span></summary>
+            <div class="mes-mesures-in">
+              <svg class="schema" viewBox="0 0 300 380" role="img" aria-label="Schéma : 1, tour de poitrine ; 2, longueur de l'épaule au bas ; 3, longueur de la manche">
+                <path d="M126 38C114 40 104 43 96 48Q62 108 36 186L78 206Q92 160 106 126C108 152 110 176 112 196C104 250 86 304 72 348Q150 364 228 348C214 304 196 250 188 196C190 176 192 152 194 126Q208 160 222 206L264 186Q238 108 204 48C196 43 186 40 174 38Q150 60 126 38Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5">
+                  <path d="M108 138H192"/>
+                  <path d="M128 60V350"/>
+                  <path d="M206 52L246 190"/>
+                </g>
+                <g class="schema-num">
+                  <circle cx="170" cy="138" r="15"/><text x="170" y="145">1</text>
+                  <circle cx="128" cy="250" r="15"/><text x="128" y="257">2</text>
+                  <circle cx="228" cy="124" r="15"/><text x="228" y="131">3</text>
+                </g>
+              </svg>
+              <div class="mes-mesures-champs">
+                <div class="champ">
+                  <label for="demande-poitrine">1. Tour de poitrine <span>en cm</span></label>
+                  <input id="demande-poitrine" name="poitrine" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-poitrine">
+                  <p class="aide" id="aide-poitrine">À l'endroit le plus fort, sans serrer le mètre.</p>
+                </div>
+                <div class="champ">
+                  <label for="demande-longueur">2. Longueur souhaitée <span>en cm</span></label>
+                  <input id="demande-longueur" name="longueur" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-longueur">
+                  <p class="aide" id="aide-longueur">De l'épaule jusqu'à l'endroit où le jabador doit s'arrêter.</p>
+                </div>
+                <div class="champ">
+                  <label for="demande-manche">3. Longueur de manche <span>en cm</span></label>
+                  <input id="demande-manche" name="manche" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aide-manche">
+                  <p class="aide" id="aide-manche">De l'épaule au poignet, le bras légèrement plié.</p>
+                </div>
+              </div>
+            </div>
+          </details>
           <div class="champ">
             <label for="demande-prenom">Votre prénom <span>facultatif</span></label>
             <input id="demande-prenom" name="prenom" type="text" autocomplete="given-name">
@@ -303,7 +338,7 @@
         <div class="vignettes" id="fiche-vignettes"></div>
       </div>
       <div class="fiche-texte">
-        <h2 id="fiche-nom"></h2>
+        <h2 id="fiche-nom" tabindex="-1"></h2>
         <p class="prix" id="fiche-prix"></p>
         <p id="fiche-description"></p>
         <p class="muted">Haut seul, taille unique, cousu à la main au Maroc.</p>
@@ -311,11 +346,11 @@
         <div class="actions" id="fiche-actions"></div>
         <button class="lien" type="button" id="fiche-partager">Partager ce modèle</button>
         <input class="fiche-lien" id="fiche-lien" type="text" readonly hidden aria-label="Lien de ce modèle">
-        <div class="fiche-voisins" id="fiche-voisins">
-          <button class="lien" type="button" data-voisin="-1">Modèle précédent</button>
-          <button class="lien" type="button" data-voisin="1">Modèle suivant</button>
-        </div>
       </div>
+    </div>
+    <div class="fiche-autres" id="fiche-autres" hidden>
+      <h3>Les autres modèles</h3>
+      <ul class="autres" id="fiche-autres-liste"></ul>
     </div>
   </dialog>
 

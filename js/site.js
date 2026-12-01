@@ -22,6 +22,8 @@
     if (typeof m.prix !== "number" || !(m.prix >= 0)) m.prix = null; /* prix absent : « Prix sur demande » */
     if (!/^https:\/\//.test(m.lienPaiement || "")) m.lienPaiement = ""; /* seul un lien sécurisé est accepté */
   }
+  /* Les modèles disponibles passent devant, les épuisés en fin de liste. */
+  PRODUITS.sort(function (a, b) { return (b.disponible ? 1 : 0) - (a.disponible ? 1 : 0); });
 
   /* ══════════ Outils ══════════ */
 
@@ -215,6 +217,10 @@
       var lignes = ["Bonjour, je souhaite un jabador sur mesure.", "Mon idée : " + v("idee")];
       if (v("couleur")) lignes.push("Couleur ou tissu : " + v("couleur"));
       if (v("taille")) lignes.push("Ma taille habituelle : " + v("taille"));
+      var cm = function (nom) { return v(nom).replace(/\s*cm$/i, "") + " cm"; };
+      if (v("poitrine")) lignes.push("Tour de poitrine : " + cm("poitrine"));
+      if (v("longueur")) lignes.push("Longueur souhaitée : " + cm("longueur"));
+      if (v("manche")) lignes.push("Longueur de manche : " + cm("manche"));
       if (v("date")) lignes.push("Pour : " + v("date"));
       if (v("prenom")) lignes.push("Mon prénom : " + v("prenom"));
 
@@ -368,8 +374,14 @@
     try { history.replaceState(null, "", url); } catch (e) { /* refusé par certains navigateurs intégrés */ }
   }
 
+  /* Quand le site est publié avec une page par modèle (voir outils/construire.js),
+     le lien partagé pointe vers cette page ; sinon vers la fiche de la page d'accueil. */
+  var PAGES_MODELES = !!document.querySelector('meta[name="pages-modeles"]');
+
   function lienModele(p) {
-    return location.href.split("#")[0] + "#jabador-" + p.slug;
+    return PAGES_MODELES
+      ? new URL("modeles/" + p.slug + ".html", document.baseURI).href
+      : location.href.split("#")[0] + "#jabador-" + p.slug;
   }
 
   function actionsFiche(p) {
@@ -433,20 +445,33 @@
       return "<div><dt>" + echapper(d.nom) + "</dt><dd>" + echapper(d.valeur) + "</dd></div>";
     }).join("");
 
+    /* Les autres modèles, pour passer de l'un à l'autre sans revenir à la grille. */
+    document.getElementById("fiche-autres").hidden = PRODUITS.length < 2;
+    document.getElementById("fiche-autres-liste").innerHTML = PRODUITS.map(function (q, i) {
+      if (i === n) return "";
+      return '<li><button type="button" data-fiche="' + i + '"' + (q.disponible ? "" : ' class="est-epuise"') + '>' +
+        '<span class="visuel arche">' + visuel(q, "autre-" + i, q.photos[0]).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"').replace(/ alt="[^"]*"/, ' alt=""') + "</span>" +
+        "<span>" + echapper(q.nom) + (q.disponible ? "" : '<span class="vh"> (épuisé)</span>') + "</span></button></li>";
+    }).join("");
+
     document.getElementById("fiche-actions").innerHTML = actionsFiche(p);
     document.getElementById("fiche-partager").textContent = "Partager ce modèle";
     document.getElementById("fiche-lien").hidden = true;
 
     if (!fiche.open) fiche.showModal();
     fiche.scrollTop = 0;
+    /* En changeant de modèle depuis la rangée du bas, le bouton cliqué disparaît :
+       on replace le focus sur le nom du modèle pour que le clavier reste dans la fiche. */
+    if (!fiche.contains(document.activeElement)) document.getElementById("fiche-nom").focus();
     adresse("#jabador-" + p.slug);
   }
 
   /* Un lien qui se termine par #jabador-grenat ouvre directement la fiche du modèle. */
   function ouvrirDepuisLien() {
-    var m = location.hash.match(/^#jabador-(.+)$/);
-    if (!m) return;
-    var n = PRODUITS.findIndex(function (p) { return p.slug === m[1]; });
+    /* La page propre à un modèle porte son nom dans data-modele. */
+    var cible = (location.hash.match(/^#jabador-(.+)$/) || [])[1] || document.documentElement.getAttribute("data-modele");
+    if (!cible) return;
+    var n = PRODUITS.findIndex(function (p) { return p.slug === cible; });
     if (n > -1) ouvrirFiche(n);
   }
 
@@ -468,9 +493,6 @@
 
   fiche.addEventListener("click", function (e) {
     if (e.target === fiche || e.target.closest("[data-fermer]")) return fiche.close();
-
-    var voisin = e.target.closest("[data-voisin]");
-    if (voisin) return ouvrirVoisin(Number(voisin.dataset.voisin));
 
     var pas = e.target.closest("[data-photo-pas]");
     if (pas) return montrerPhoto(photoCourante + Number(pas.dataset.photoPas));
@@ -525,7 +547,6 @@
     if (PRODUITS[ouvert].photos.length > 1) montrerPhoto(photoCourante + sens);
     else if (PRODUITS.length > 1) ouvrirVoisin(sens);
   });
-  document.getElementById("fiche-voisins").hidden = PRODUITS.length < 2;
 
   /* Sur téléphone : glisser le doigt sur la photo pour passer à la suivante. */
   var departX = null;
@@ -552,7 +573,7 @@
      Décrit les modèles (nom, prix, disponibilité) aux moteurs de recherche. */
 
   var marque = (document.querySelector(".brand") || {}).textContent || "";
-  var base = location.href.split("#")[0];
+  var base = document.baseURI.split("#")[0];
   var donnees = document.createElement("script");
   donnees.type = "application/ld+json";
   donnees.textContent = JSON.stringify({
@@ -564,7 +585,7 @@
         name: "Jabador " + p.nom,
         description: p.description,
         brand: { "@type": "Brand", name: marque.trim() },
-        url: base + "#jabador-" + p.slug,
+        url: lienModele(p),
       };
       if (p.prix !== null) {
         produit.offers = {

@@ -611,6 +611,32 @@ body.a-selection .flottant { display: none; }
 .demande .btn { justify-self: start; }
 .faq a { color: var(--sapin); text-underline-offset: 0.25em; }
 
+/* Mesures facultatives du formulaire sur mesure, avec leur schéma. */
+.mes-mesures { border-top: var(--filet); }
+.mes-mesures summary { padding-block: 1rem; font-size: 1.3rem; font-weight: 600; }
+.mes-mesures summary span {
+  margin-right: auto;
+  margin-left: 0.6rem;
+  font: 400 0.875rem/1 var(--texte);
+  letter-spacing: 0.04em;
+  color: var(--encre-douce);
+}
+.mes-mesures-in {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.7fr) 1.3fr;
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+  padding-bottom: 1.5rem;
+}
+.mes-mesures-champs { display: grid; gap: 1.25rem; }
+.schema { width: 100%; height: auto; color: var(--sapin); }
+.schema-num circle { fill: var(--sapin); }
+.schema-num text { fill: var(--ivoire); font: 600 20px var(--texte); text-anchor: middle; }
+@media (max-width: 30rem) {
+  .mes-mesures-in { grid-template-columns: 1fr; }
+  .schema { max-width: 11rem; margin-inline: auto; }
+}
+
 /* ── Fait main ── */
 .band { background: var(--poudre); }
 .split {
@@ -766,6 +792,7 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 .voisin-apres { right: 0.75rem; }
 .fiche-visuel { position: relative; display: flex; flex-direction: column; justify-content: center; background: var(--ecru); }
 .fiche-texte { padding: clamp(1.75rem, 5vw, 3.5rem); align-self: center; }
+#fiche-nom:focus { outline: none; }
 .fiche-texte h2 { font-size: clamp(2rem, 4vw, 2.6rem); padding-right: 2rem; }
 .fiche-texte .prix { font-size: 1.15rem; margin: 0.5rem 0 1.5rem; }
 .fiche-texte .actions { justify-content: flex-start; }
@@ -789,15 +816,39 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 /* Dans la fiche, la photo est montrée en entier, sans recadrage. */
 #fiche-image img { object-fit: contain; }
 #fiche-image:has(img)::after { display: none; }
-.fiche-voisins {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 0.75rem;
+/* Les autres modèles, en bas de la fiche : une rangée qui défile sur le côté. */
+.fiche-autres {
+  padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
   border-top: var(--filet);
 }
-.fiche-voisins .lien { margin-top: 0; }
+.fiche-autres h3 { margin-bottom: 1.1rem; }
+.autres {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.autres li { flex: none; width: 6.5rem; scroll-snap-align: start; }
+.autres button {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 1.15rem/1.2 var(--titre);
+  text-align: center;
+  cursor: pointer;
+}
+.autres .visuel { aspect-ratio: 4 / 5; }
+.autres .visuel::after { inset: 0.3rem; }
+.autres .visuel svg { padding: 14% 8% 8%; }
+.autres button:hover .visuel { outline: 1px solid var(--sapin); outline-offset: 2px; }
+.autres .est-epuise .visuel > * { opacity: 0.4; }
 .close {
   position: absolute;
   top: 0.75rem;

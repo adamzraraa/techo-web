@@ -18,6 +18,14 @@ const BOUTIQUE = {
   // Adresse e-mail de contact. Laissez "" pour masquer le lien.
   email: "",
 
+  // true tant que la boutique n'est pas ouverte : une fois le site en ligne,
+  // Google ne l'affiche pas dans ses résultats. Passez à false le jour de l'ouverture.
+  enPreparation: true,
+
+  // Adresse définitive du site, avec https:// (par exemple "https://www.monsite.fr/").
+  // Sert aux aperçus de partage. Laissez "" si vous ne l'avez pas encore.
+  adresse: "",
+
   // Bandeau d'annonce tout en haut du site (une phrase courte).
   // Laissez "" pour ne rien afficher. Exemple : "Nouveaux modèles disponibles"
   annonce: "Aperçu du site en préparation : le nom, les modèles et les prix sont provisoires.",
