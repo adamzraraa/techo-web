@@ -36,11 +36,12 @@
   --ecru: #f4f0e5;        /* fond des vignettes */
   --sauge: #eef0e8;       /* bande de couleur discrète */
   --or: #bf9b4e;          /* filets et ornements */
-  --or-fonce: #8a6a1e;    /* doré lisible pour le texte et les boutons */
+  --or-fonce: #8a6a1e;    /* doré lisible pour le texte */
   --or-nuit: #6c5214;
   --encre: #26221c;
   --encre-douce: #6b6459;
-  --sapin: #23362e;       /* touche de couleur sobre */
+  --sapin: #1d4539;       /* vert émeraude profond : boutons et touches de couleur */
+  --sapin-nuit: #12302a;
 
   --titre: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --texte: "Jost", "Century Gothic", system-ui, sans-serif;
@@ -113,8 +114,8 @@ a { color: inherit; }
   gap: 0.6rem;
   min-height: 3.1rem;
   padding: 0.7rem 1.9rem;
-  border: 1px solid var(--or-fonce);
-  border-radius: 2px;
+  border: 1px solid var(--sapin);
+  border-radius: 999px;
   font: 500 0.9375rem/1.2 var(--texte);
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -122,11 +123,20 @@ a { color: inherit; }
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn-small { min-height: 2.75rem; padding: 0.5rem 1.4rem; font-size: 0.875rem; }
-.btn-primary { background: linear-gradient(180deg, #8f6e22, #775a15); color: #fff; }
-.btn-primary:hover { background: var(--or-nuit); border-color: var(--or-nuit); }
+.btn-primary {
+  background: var(--sapin);
+  color: var(--ivoire);
+  /* fin liseré doré en retrait, comme le galon d'un jabador */
+  box-shadow: inset 0 0 0 3px var(--sapin), inset 0 0 0 4px rgb(201 164 92 / 0.75);
+}
+.btn-primary:hover {
+  background: var(--sapin-nuit);
+  border-color: var(--sapin-nuit);
+  box-shadow: inset 0 0 0 3px var(--sapin-nuit), inset 0 0 0 4px rgb(201 164 92 / 0.9);
+}
 .nav-cta { flex: none; }
-.btn-outline { border-color: var(--or); color: var(--or-nuit); background: transparent; }
-.btn-outline:hover { background: var(--or-fonce); border-color: var(--or-fonce); color: #fff; }
+.btn-outline { border-color: var(--sapin); color: var(--sapin); background: transparent; }
+.btn-outline:hover { background: var(--sapin); color: var(--ivoire); }
 
 .actions {
   display: flex;
@@ -267,8 +277,8 @@ a { color: inherit; }
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background: linear-gradient(180deg, #8f6e22, #775a15);
-  color: #fff;
+  background: var(--sapin);
+  color: var(--ivoire);
   box-shadow: 0 10px 24px -8px rgb(38 34 28 / 0.5);
 }
 
@@ -365,17 +375,17 @@ button.visuel:hover > * { transform: scale(1.035); }
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--or);
+  border: 1px solid var(--sapin);
   border-radius: 50%;
   background: var(--ivoire);
-  color: var(--or-nuit);
+  color: var(--sapin);
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-.choisir:hover { background: #f1e3bd; }
+.choisir:hover { background: var(--sauge); }
 .choisir .i-ok,
 .choisir[aria-pressed="true"] .i-plus { display: none; }
-.choisir[aria-pressed="true"] { background: var(--or-fonce); border-color: var(--or-fonce); color: #fff; }
+.choisir[aria-pressed="true"] { background: var(--sapin); border-color: var(--sapin); color: var(--ivoire); }
 .choisir[aria-pressed="true"] .i-ok { display: block; }
 
 /* Lien discret en forme de bouton (Vider, Partager). */
