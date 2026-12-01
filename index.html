@@ -17,11 +17,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fbfaf6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#modeles">Aller aux modèles</a>
+
+  <aside class="annonce" id="annonce" aria-label="Annonce" hidden></aside>
 
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navigation principale">
@@ -38,6 +41,7 @@
     </nav>
   </header>
 
+  <main>
   <section class="hero">
     <svg class="hero-cloth" aria-hidden="true">
       <defs>
@@ -68,7 +72,6 @@
     </div>
   </section>
 
-  <main>
     <section id="modeles" class="section wrap">
       <div class="section-head">
         <h2>Les modèles</h2>
@@ -118,18 +121,42 @@
     </section>
 
     <section id="fait-main" class="section band">
-      <div class="wrap split">
+      <div class="wrap split atelier">
+        <div class="etoffe arche" aria-hidden="true">
+          <svg preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="etoffe-brocart" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(1.5)">
+                <rect width="40" height="56" fill="#1d4539"/>
+                <g fill="none" stroke="#c9a45c" stroke-width="1.1" opacity=".55">
+                  <path d="M20 0C34 10 40 20 40 28C40 36 34 46 20 56C6 46 0 36 0 28C0 20 6 10 20 0Z"/>
+                  <path d="M20 9C29 16 33 23 33 28C33 33 29 40 20 47C11 40 7 33 7 28C7 23 11 16 20 9Z" opacity=".6"/>
+                </g>
+                <g fill="#c9a45c" opacity=".9">
+                  <path d="M20 17c3 4 3 7 0 11c-3-4-3-7 0-11Z M20 39c3-4 3-7 0-11c-3 4-3 7 0 11Z M11 28c4-3 6-3 9 0c-3 3-5 3-9 0Z M29 28c-4-3-6-3-9 0c3 3 5 3 9 0Z"/>
+                  <path d="M0 -3l2 3l-2 3l-2-3Z M40 -3l2 3l-2 3l-2-3Z M0 53l2 3l-2 3l-2-3Z M40 53l2 3l-2 3l-2-3Z"/>
+                </g>
+              </pattern>
+              <linearGradient id="etoffe-reflet" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#etoffe-brocart)"/>
+            <rect width="100%" height="100%" fill="url(#etoffe-reflet)"/>
+          </svg>
+        </div>
         <div>
           <h2>Faits à la main, importés sans intermédiaire</h2>
           <p>Nos jabadors sont confectionnés à la main au Maroc. Nous les commandons directement à l'atelier et les rapportons nous-mêmes : personne ne s'intercale entre la couturière et vous.</p>
           <p>Le brocart est un tissu épais dont le motif est tissé dans l'étoffe, pas imprimé dessus. C'est ce qui lui donne son relief et ses reflets.</p>
-        </div>
-        <dl class="facts">
+          <dl class="facts">
           <div><dt>Fabrication</dt><dd>À la main, au Maroc</dd></div>
           <div><dt>Tissu</dt><dd>Brocart</dd></div>
           <div><dt>Pièce</dt><dd>Le haut uniquement</dd></div>
-          <div><dt>Coupe</dt><dd>Femme, taille unique</dd></div>
-        </dl>
+            <div><dt>Coupe</dt><dd>Femme, taille unique</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -193,21 +220,35 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap">
-      <div class="ornement"><svg viewBox="0 0 40 56" width="20" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 2C32 12 38 21 38 28C38 35 32 44 20 54C8 44 2 35 2 28C2 21 8 12 20 2Z"/><path fill="currentColor" stroke="none" d="M20 16c4 5 4 8 0 12c-4-4-4-7 0-12Zm0 24c4-5 4-8 0-12c-4 4-4 7 0 12Z"/></svg></div>
-      <a class="brand" href="./">Dar Brocart</a>
-      <ul>
-        <li><a data-whatsapp href="#commander">WhatsApp</a></li>
-        <li><a data-instagram hidden href="#commander">Instagram</a></li>
-        <li><a data-email hidden href="#commander">E-mail</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-      </ul>
+    <div class="wrap footer-in">
+      <div class="footer-marque">
+        <a class="brand" href="./">Dar Brocart</a>
+        <p>Jabadors en brocart pour femme, cousus à la main au Maroc.</p>
+      </div>
+      <nav aria-label="Boutique">
+        <h2>Boutique</h2>
+        <ul>
+          <li><a href="#modeles">Modèles</a></li>
+          <li data-sur-mesure><a href="#sur-mesure">Sur mesure</a></li>
+          <li><a href="#commander">Commander</a></li>
+          <li><a href="#questions">Questions fréquentes</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a data-whatsapp href="#commander">WhatsApp</a></li>
+          <li><a data-instagram hidden href="#commander">Instagram</a></li>
+          <li><a data-email hidden href="#commander">E-mail</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
     </div>
-  </footer>
-
+    <div class="ornement"><svg viewBox="0 0 40 56" width="20" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 2C32 12 38 21 38 28C38 35 32 44 20 54C8 44 2 35 2 28C2 21 8 12 20 2Z"/><path fill="currentColor" stroke="none" d="M20 16c4 5 4 8 0 12c-4-4-4-7 0-12Zm0 24c4-5 4-8 0-12c-4 4-4 7 0 12Z"/></svg></div>
   <a class="flottant" data-whatsapp href="#commander" aria-label="Écrire sur WhatsApp">
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.8" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path stroke-width="2.6" d="M9 8.6c0 3.4 2.6 6 6 6"/></svg>
   </a>
+  </footer>
 
   <div class="selection" id="selection" role="region" aria-label="Ma sélection" hidden>
     <div class="wrap selection-in">
@@ -223,6 +264,12 @@
     </button>
     <div class="fiche-in">
       <div class="fiche-visuel">
+        <button class="voisin voisin-avant" type="button" data-voisin="-1" aria-label="Modèle précédent">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="voisin voisin-apres" type="button" data-voisin="1" aria-label="Modèle suivant">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <div class="visuel" id="fiche-image"></div>
         <div class="vignettes" id="fiche-vignettes"></div>
       </div>

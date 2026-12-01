@@ -21,6 +21,14 @@
     return prix.toLocaleString("fr-FR") + " €";
   }
 
+  /* Le prix, précédé de l'ancien prix barré s'il y a une promotion. */
+  function prixHTML(p) {
+    if (p.ancienPrix && p.ancienPrix > p.prix) {
+      return '<s><span class="vh">Ancien prix : </span>' + euros(p.ancienPrix) + '</s> <span class="vh">Prix actuel : </span>' + euros(p.prix);
+    }
+    return euros(p.prix);
+  }
+
   /* « Bleu nuit » devient « bleu-nuit » : sert à fabriquer le lien de chaque modèle. */
   function slug(nom) {
     return nom.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -102,6 +110,14 @@
     return illustration(p, n);
   }
 
+  /* ══════════ Bandeau d'annonce ══════════ */
+
+  var annonce = document.getElementById("annonce");
+  if (annonce && BOUTIQUE.annonce) {
+    annonce.textContent = BOUTIQUE.annonce;
+    annonce.hidden = false;
+  }
+
   /* ══════════ Liens de contact ══════════ */
 
   document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
@@ -181,7 +197,7 @@
   /* ══════════ Grille des modèles ══════════ */
 
   var grille = document.getElementById("grille-produits");
-  if (!grille) return;
+  if (!grille) return; /* page sans catalogue (mentions légales) : on s'arrête là */
 
   if (!PRODUITS.length) {
     grille.outerHTML = '<p class="notice">Les nouveaux modèles arrivent. Écrivez-nous sur WhatsApp pour être prévenue.</p>';
@@ -201,21 +217,46 @@
     return (
       '<li class="carte' + (p.disponible ? "" : " est-epuise") + '">' +
       '<div class="carte-visuel"><button class="visuel arche" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + nom + '">' +
-      visuel(p, n, p.photos[0]) + "</button>" + choisir + "</div>" +
-      '<div class="carte-bas"><div><h3>' + nom + '</h3><p class="prix">' + euros(p.prix) + "</p></div>" + commande + "</div>" +
+      visuel(p, n, p.photos[0]) + "</button>" + choisir +
+      (p.nouveau && p.disponible ? '<span class="etiquette">Nouveau</span>' : "") + "</div>" +
+      '<div class="carte-bas"><div><h3>' + nom + '</h3><p class="prix">' + prixHTML(p) + "</p></div>" + commande + "</div>" +
       "</li>"
     );
   }).join("");
 
-  /* ── Modèle mis en avant dans l'en-tête : le premier modèle disponible ── */
+  /* ── Modèle mis en avant dans l'en-tête ──
+     Le premier modèle disponible s'affiche ; les pastilles de couleur
+     permettent de passer d'un modèle à l'autre. */
   var vedette = document.getElementById("vedette");
-  var nVedette = PRODUITS.findIndex(function (p) { return p.disponible; });
-  if (vedette && nVedette > -1) {
-    var pv = PRODUITS[nVedette];
+  var disponibles = PRODUITS.map(function (p, n) { return n; }).filter(function (n) { return PRODUITS[n].disponible; });
+
+  function afficherVedette(n) {
+    var p = PRODUITS[n];
+    var teintes =
+      disponibles.length > 1
+        ? '<div class="teintes" role="group" aria-label="Voir un autre modèle">' +
+          disponibles.map(function (d) {
+            var q = PRODUITS[d];
+            return '<button class="teinte" type="button" data-teinte="' + d + '" aria-pressed="' + (d === n) + '" aria-label="' + echapper(q.nom) +
+              '" style="--fond:' + q.couleurs.fond + ";--motif:" + q.couleurs.motif + '"></button>';
+          }).join("") + "</div>"
+        : "";
     vedette.innerHTML =
-      '<button class="visuel arche" type="button" data-fiche="' + nVedette + '" aria-label="Voir le jabador ' + echapper(pv.nom) + '">' +
-      visuel(pv, "vedette", pv.photos[0]) + "</button>" +
-      "<figcaption>Jabador " + echapper(pv.nom) + "<span>" + euros(pv.prix) + "</span></figcaption>";
+      '<button class="visuel arche" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + echapper(p.nom) + '">' +
+      visuel(p, "vedette", p.photos[0]) + "</button>" +
+      "<figcaption>Jabador " + echapper(p.nom) + "<span>" + prixHTML(p) + "</span></figcaption>" + teintes;
+  }
+
+  if (vedette && disponibles.length) {
+    afficherVedette(disponibles[0]);
+    vedette.addEventListener("click", function (e) {
+      /* Après un changement de modèle, le focus reste sur la pastille choisie. */
+      var b = e.target.closest("[data-teinte]");
+      if (b) setTimeout(function () {
+        var actif = vedette.querySelector('[data-teinte="' + b.dataset.teinte + '"]');
+        if (actif) actif.focus();
+      });
+    });
   }
 
   /* ══════════ Ma sélection ══════════
@@ -294,7 +335,7 @@
     ouvert = n;
 
     document.getElementById("fiche-nom").textContent = "Jabador " + p.nom;
-    document.getElementById("fiche-prix").textContent = euros(p.prix);
+    document.getElementById("fiche-prix").innerHTML = prixHTML(p);
     document.getElementById("fiche-description").textContent = p.description;
     image.innerHTML = visuel(p, "fiche-" + n, p.photos[0]);
 
@@ -344,6 +385,9 @@
     b = e.target.closest("[data-choisir]");
     if (b) return basculer(PRODUITS[b.dataset.choisir]);
 
+    b = e.target.closest("[data-teinte]");
+    if (b) return afficherVedette(Number(b.dataset.teinte));
+
     if (e.target.closest("[data-vider]")) {
       selection = [];
       return majSelection();
@@ -352,6 +396,10 @@
 
   fiche.addEventListener("click", function (e) {
     if (e.target === fiche || e.target.closest("[data-fermer]")) return fiche.close();
+
+    var voisin = e.target.closest("[data-voisin]");
+    if (voisin) return ouvrirVoisin(Number(voisin.dataset.voisin));
+
     var p = PRODUITS[ouvert];
 
     if (e.target.closest("[data-choisir-fiche]")) {
@@ -377,6 +425,17 @@
       }
     }
   });
+
+  /* Passe au modèle précédent ou suivant sans fermer la fiche. */
+  function ouvrirVoisin(pas) {
+    ouvrirFiche((ouvert + pas + PRODUITS.length) % PRODUITS.length);
+  }
+  fiche.addEventListener("keydown", function (e) {
+    if (PRODUITS.length < 2) return;
+    if (e.key === "ArrowLeft") ouvrirVoisin(-1);
+    if (e.key === "ArrowRight") ouvrirVoisin(1);
+  });
+  document.querySelectorAll("[data-voisin]").forEach(function (b) { b.hidden = PRODUITS.length < 2; });
 
   fiche.addEventListener("close", function () {
     ouvert = -1;

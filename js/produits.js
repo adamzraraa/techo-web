@@ -17,6 +17,10 @@ const BOUTIQUE = {
   // Adresse e-mail de contact. Laissez "" pour masquer le lien.
   email: "",
 
+  // Bandeau d'annonce tout en haut du site (une phrase courte).
+  // Laissez "" pour ne rien afficher. Exemple : "Nouveaux modèles disponibles"
+  annonce: "",
+
   // Rubrique « Sur mesure » : true pour l'afficher, false pour la masquer.
   surMesure: true,
 
@@ -50,6 +54,9 @@ const AVIS = [];
   description  Une ou deux phrases sur le modèle.
   prix         Le prix en euros, sans le symbole.
   disponible   true = en vente, false = affiché « Épuisé ».
+  nouveau      Facultatif. Ajoutez  nouveau: true,  pour afficher l'étiquette « Nouveau ».
+  ancienPrix   Facultatif. Ajoutez  ancienPrix: 109,  pour afficher l'ancien prix barré
+               à côté du nouveau (pour une promotion).
   couleurs     Sert seulement à dessiner l'illustration tant qu'il n'y a pas de photo.
   photos       Les fichiers placés dans le dossier « images », par exemple
                ["grenat-face.jpg", "grenat-detail.jpg"]. La première est la photo principale.
