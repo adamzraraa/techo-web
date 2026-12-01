@@ -91,8 +91,9 @@
      affiché tant qu'aucune photo n'est renseignée. */
 
   var CORPS =
-    "M124 36C112 38 100 42 92 48Q56 112 30 200L64 216Q84 162 102 130C100 204 93 282 85 348" +
-    "L215 348C207 282 200 204 198 130Q216 162 236 216L270 200Q244 112 208 48C200 42 188 38 176 36Q150 52 124 36Z";
+    "M126 38C114 40 104 43 96 48Q62 108 36 186L78 206Q92 160 106 126C108 152 110 176 112 196" +
+    "C104 250 86 304 72 348Q150 364 228 348C214 304 196 250 188 196C190 176 192 152 194 126" +
+    "Q208 160 222 206L264 186Q238 108 204 48C196 43 186 40 174 38Q150 60 126 38Z";
 
   function illustration(p, n) {
     var id = "brocart-" + n;
@@ -115,24 +116,24 @@
       '<radialGradient id="' + id + '-ombre"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
       "</defs>" +
       /* ombre au sol */
-      '<ellipse cx="150" cy="356" rx="92" ry="9" fill="url(#' + id + '-ombre)"/>' +
+      '<ellipse cx="150" cy="364" rx="98" ry="9" fill="url(#' + id + '-ombre)"/>' +
       /* le vêtement, puis un reflet pour le relief du tissu */
       '<path fill="url(#' + id + ')" d="' + CORPS + '"/>' +
       '<path fill="url(#' + id + '-reflet)" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="' + CORPS + '"/>' +
-      /* col officier */
-      '<path fill="' + f + '" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="M124 36Q150 52 176 36L173 25Q150 39 127 25Z"/>' +
-      /* plastron brodé et sa rangée de boutons */
-      '<path fill="' + m + '" fill-opacity=".22" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="M140 46V226L150 240L160 226V46"/>' +
-      '<path fill="none" stroke="' + m + '" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 4.2" d="M136 48V228L150 247L164 228V48"/>' +
+      /* encolure ronde brodée, ouverte par une petite fente boutonnée */
+      '<path fill="none" stroke="' + m + '" stroke-width="5" stroke-linecap="round" opacity=".85" d="M126 38Q150 60 174 38"/>' +
+      '<path fill="none" stroke="' + m + '" stroke-width="1.5" stroke-linecap="round" stroke-dasharray=".1 4" d="M120 43Q150 70 180 43"/>' +
+      '<path fill="' + m + '" fill-opacity=".22" stroke="' + m + '" stroke-width="1.2" stroke-linejoin="round" d="M144 52V104L150 112L156 104V52"/>' +
       '<g fill="' + m + '">' +
-      [58, 74, 90, 106, 122, 138, 154, 170, 186, 202, 218]
-        .map(function (y) { return '<circle cx="150" cy="' + y + '" r="2.3"/>'; })
+      [62, 76, 90, 103]
+        .map(function (y) { return '<circle cx="150" cy="' + y + '" r="2.2"/>'; })
         .join("") +
       "</g>" +
-      /* galons des poignets et de l'ourlet */
+      /* fin galon au milieu, puis galons des manches et de l'ourlet arrondi */
       '<g fill="none" stroke="' + m + '" stroke-linecap="round">' +
-      '<path stroke-width="2.4" d="M34 190L68 206M266 190L232 206M86 340H214"/>' +
-      '<path stroke-width="1" d="M37 183L71 199M263 183L229 199M87 333H213"/>' +
+      '<path stroke-width="1" opacity=".75" d="M150 114V352"/>' +
+      '<path stroke-width="2.4" d="M41 176L84 196M259 176L216 196M75 339Q150 355 225 339"/>' +
+      '<path stroke-width="1" d="M44 168L88 188M256 168L212 188M78 331Q150 347 222 331"/>' +
       "</g></svg>"
     );
   }
@@ -589,7 +590,7 @@
   "use strict";
 
   var CIBLES =
-    ".section-head, .carte, .mesure > *, .atelier > *, .steps li, #commander .actions, .avis li, .faq details, .footer-in > *, .prose > *";
+    ".section-head, .carte, .porter li, .mesure > *, .atelier > *, .steps li, #commander .actions, .avis li, .faq details, .footer-in > *, .prose > *";
 
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

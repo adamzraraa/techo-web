@@ -1,6 +1,6 @@
 # Dar Brocart, boutique de jabadors
 
-Site pour vendre des jabadors en brocart : haut seul, modèles femme, taille unique, plus une rubrique de demandes sur mesure. Les commandes se font par WhatsApp : chaque bouton ouvre un message déjà rédigé.
+Site pour vendre des jabadors en brocart pour femme (« le jabador au féminin ») : haut seul, taille unique, plus une rubrique de demandes sur mesure. Les textes s'adressent à des clientes. Les commandes se font par WhatsApp : chaque bouton ouvre un message déjà rédigé.
 
 Le site est fait de simples fichiers HTML, CSS et JavaScript. Il n'y a rien à installer et aucun serveur à faire tourner.
 

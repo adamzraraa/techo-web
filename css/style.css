@@ -34,7 +34,7 @@
 :root {
   --ivoire: #fbfaf6;      /* fond de page */
   --ecru: #f4f0e5;        /* fond des vignettes */
-  --sauge: #eef0e8;       /* bande de couleur discrète */
+  --poudre: #f6ebe6;      /* rose poudré : bandes de couleur douces */
   --or: #bf9b4e;          /* filets et ornements */
   --or-fonce: #8a6a1e;    /* doré lisible pour le texte */
   --or-nuit: #6c5214;
@@ -240,6 +240,8 @@ a { color: inherit; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* halo rose poudré derrière le modèle mis en avant */
+  background: radial-gradient(ellipse 46% 70% at 76% 52%, #f8e6e0 0%, rgb(248 230 224 / 0) 100%);
 }
 /* Trame de brocart en fil doré, derrière le modèle mis en avant. */
 .hero-cloth {
@@ -371,7 +373,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .lead {
   margin: 1.5rem auto 0;
   color: var(--encre-douce);
-  font-size: 1.125rem;
+  font: italic 500 1.45rem/1.4 var(--titre);
 }
 .narrow { max-width: 46rem; }
 .notice {
@@ -457,7 +459,7 @@ button.visuel:hover > * { transform: scale(1.035); }
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-.choisir:hover { background: var(--sauge); }
+.choisir:hover { background: var(--poudre); }
 .choisir .i-ok,
 .choisir[aria-pressed="true"] .i-plus { display: none; }
 .choisir[aria-pressed="true"] { background: var(--sapin); border-color: var(--sapin); color: var(--ivoire); }
@@ -550,6 +552,23 @@ body.a-selection .flottant { display: none; }
   color: var(--or-fonce);
 }
 
+/* ── Comment le porter ── */
+.porter {
+  list-style: none;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2.5rem clamp(2rem, 5vw, 4rem);
+}
+.porter li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--or);
+  text-align: center;
+}
+.porter h3 { font-style: italic; margin-bottom: 0.75rem; }
+.porter p { margin: 0 auto; max-width: 32ch; color: var(--encre-douce); }
+
 /* ── Sur mesure ── */
 .mesure { align-items: start; }
 .demande {
@@ -593,7 +612,7 @@ body.a-selection .flottant { display: none; }
 .faq a { color: var(--sapin); text-underline-offset: 0.25em; }
 
 /* ── Fait main ── */
-.band { background: var(--sauge); }
+.band { background: var(--poudre); }
 .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -822,6 +841,7 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
   .hero-text h1 { max-width: 17ch; }
   .hero-text .ornement { justify-content: center; }
   .hero-text .ornement::before { display: block; }
+  .hero { background: radial-gradient(ellipse 90% 40% at 50% 76%, #f8e6e0 0%, rgb(248 230 224 / 0) 100%); }
   .hero-text .actions { justify-content: center; }
   .vedette .visuel { max-width: 19rem; }
   .hero-cloth {
