@@ -20,29 +20,49 @@
 
   /* Illustration d'un jabador taillé dans le brocart du modèle,
      affichée tant qu'aucune photo n'est renseignée. */
+  var CORPS =
+    "M124 36C112 38 100 42 92 48Q56 112 30 200L64 216Q84 162 102 130C100 204 93 282 85 348" +
+    "L215 348C207 282 200 204 198 130Q216 162 236 216L270 200Q244 112 208 48C200 42 188 38 176 36Q150 52 124 36Z";
+
   function illustration(p, n) {
     var id = "brocart-" + n;
     var f = p.couleurs.fond;
     var m = p.couleurs.motif;
     return (
-      '<svg viewBox="0 0 300 360" role="img" aria-label="Illustration du jabador ' + p.nom + '">' +
-      '<defs><pattern id="' + id + '" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(.5)">' +
+      '<svg viewBox="0 0 300 380" role="img" aria-label="Illustration du jabador ' + p.nom + '">' +
+      "<defs>" +
+      '<pattern id="' + id + '" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(.46)">' +
       '<rect width="40" height="56" fill="' + f + '"/>' +
-      '<g fill="none" stroke="' + m + '" stroke-width="1.6" opacity=".55">' +
+      '<g fill="none" stroke="' + m + '" stroke-width="1.5" opacity=".5">' +
       '<path d="M20 0C34 10 40 20 40 28C40 36 34 46 20 56C6 46 0 36 0 28C0 20 6 10 20 0Z"/></g>' +
       '<g fill="' + m + '" opacity=".8">' +
       '<path d="M20 17c3 4 3 7 0 11c-3-4-3-7 0-11Z M20 39c3-4 3-7 0-11c-3 4-3 7 0 11Z M11 28c4-3 6-3 9 0c-3 3-5 3-9 0Z M29 28c-4-3-6-3-9 0c3 3 5 3 9 0Z"/>' +
       '<path d="M0 -3l2 3l-2 3l-2-3Z M40 -3l2 3l-2 3l-2-3Z M0 53l2 3l-2 3l-2-3Z M40 53l2 3l-2 3l-2-3Z"/></g>' +
-      "</pattern></defs>" +
-      '<path fill="url(#' + id + ')" stroke="' + m + '" stroke-width="1.5" stroke-linejoin="round" ' +
-      'd="M128 30L95 42L28 200L62 214L100 122L86 335L214 335L200 122L238 214L272 200L205 42L172 30Q150 54 128 30Z"/>' +
-      '<g fill="none" stroke="' + m + '" stroke-width="3" stroke-linecap="round">' +
-      '<path d="M128 30Q150 54 172 30"/><path d="M146 42V210M154 42V210"/>' +
-      '<path d="M32 191L67 205M268 191L233 205M87 326H213"/></g>' +
-      '<g fill="' + f + '" stroke="' + m + '" stroke-width="1.2">' +
-      [58, 76, 94, 112, 130, 148, 166, 184, 202]
-        .map(function (y) { return '<circle cx="150" cy="' + y + '" r="2.6"/>'; })
+      "</pattern>" +
+      '<linearGradient id="' + id + '-reflet" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>' +
+      '<radialGradient id="' + id + '-ombre"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+      "</defs>" +
+      /* ombre au sol */
+      '<ellipse cx="150" cy="356" rx="92" ry="9" fill="url(#' + id + '-ombre)"/>' +
+      /* le vêtement, puis un reflet pour le relief du tissu */
+      '<path fill="url(#' + id + ')" d="' + CORPS + '"/>' +
+      '<path fill="url(#' + id + '-reflet)" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="' + CORPS + '"/>' +
+      /* col officier */
+      '<path fill="' + f + '" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="M124 36Q150 52 176 36L173 25Q150 39 127 25Z"/>' +
+      /* plastron brodé et sa rangée de boutons */
+      '<path fill="' + m + '" fill-opacity=".22" stroke="' + m + '" stroke-width="1.3" stroke-linejoin="round" d="M140 46V226L150 240L160 226V46"/>' +
+      '<path fill="none" stroke="' + m + '" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 4.2" d="M136 48V228L150 247L164 228V48"/>' +
+      '<g fill="' + m + '">' +
+      [58, 74, 90, 106, 122, 138, 154, 170, 186, 202, 218]
+        .map(function (y) { return '<circle cx="150" cy="' + y + '" r="2.3"/>'; })
         .join("") +
+      "</g>" +
+      /* galons des poignets et de l'ourlet */
+      '<g fill="none" stroke="' + m + '" stroke-linecap="round">' +
+      '<path stroke-width="2.4" d="M34 190L68 206M266 190L232 206M86 340H214"/>' +
+      '<path stroke-width="1" d="M37 183L71 199M263 183L229 199M87 333H213"/>' +
       "</g></svg>"
     );
   }
@@ -86,16 +106,27 @@
 
   grille.innerHTML = PRODUITS.map(function (p, n) {
     var commande = p.disponible
-      ? '<a class="btn btn-primary btn-small" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander</a>"
+      ? '<a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="' + lienWhatsApp(messageCommande(p)) + '">' + WHATSAPP_ICON + "Commander</a>"
       : '<span class="epuise">Épuisé</span>';
     return (
       '<li class="carte' + (p.disponible ? "" : " est-epuise") + '">' +
-      '<button class="visuel" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + p.nom + '">' +
+      '<button class="visuel arche" type="button" data-fiche="' + n + '" aria-label="Voir le jabador ' + p.nom + '">' +
       visuel(p, n, p.photos[0]) + "</button>" +
       '<div class="carte-bas"><div><h3>' + p.nom + '</h3><p class="prix">' + euros(p.prix) + "</p></div>" + commande + "</div>" +
       "</li>"
     );
   }).join("");
+
+  /* ── Modèle mis en avant dans l'en-tête : le premier modèle disponible ── */
+  var vedette = document.getElementById("vedette");
+  var nVedette = PRODUITS.findIndex(function (p) { return p.disponible; });
+  if (vedette && nVedette > -1) {
+    var pv = PRODUITS[nVedette];
+    vedette.innerHTML =
+      '<button class="visuel arche" type="button" data-fiche="' + nVedette + '" aria-label="Voir le jabador ' + pv.nom + '">' +
+      visuel(pv, "vedette", pv.photos[0]) + "</button>" +
+      "<figcaption>Jabador " + pv.nom + "<span>" + euros(pv.prix) + "</span></figcaption>";
+  }
 
   /* ── Fiche détaillée ── */
   var fiche = document.getElementById("fiche");
@@ -132,7 +163,7 @@
     fiche.showModal();
   }
 
-  grille.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-fiche]");
     if (b) ouvrirFiche(Number(b.dataset.fiche));
   });

@@ -122,8 +122,9 @@ a { color: inherit; }
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn-small { min-height: 2.75rem; padding: 0.5rem 1.4rem; font-size: 0.875rem; }
-.btn-primary { background: var(--or-fonce); color: #fff; }
+.btn-primary { background: linear-gradient(180deg, #8f6e22, #775a15); color: #fff; }
 .btn-primary:hover { background: var(--or-nuit); border-color: var(--or-nuit); }
+.nav-cta { flex: none; }
 .btn-outline { border-color: var(--or); color: var(--or-nuit); background: transparent; }
 .btn-outline:hover { background: var(--or-fonce); border-color: var(--or-fonce); color: #fff; }
 
@@ -150,40 +151,34 @@ a { color: inherit; }
   border-top: var(--filet);
 }
 
-/* ── En-tête ── */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  text-align: center;
+/* ── Barre du haut, qui reste visible en défilant ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgb(251 250 246 / 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--filet);
 }
-/* Trame de brocart en fil doré, qui s'efface derrière le texte. */
-.hero-cloth {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  color: var(--or);
-  opacity: 0.5;
-  -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, transparent 45%, #000 100%);
-  mask-image: radial-gradient(ellipse 62% 70% at 50% 48%, transparent 45%, #000 100%);
-}
-
 .nav {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding-block: 2.25rem 0;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 0.9rem;
 }
 .brand {
-  font: 600 1.45rem/1 var(--titre);
-  letter-spacing: 0.32em;
-  margin: 0 -0.32em 0 0;
+  font: 600 1.4rem/1 var(--titre);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   text-decoration: none;
+  /* doré à reflet, comme un fil métallique */
   color: var(--or-fonce);
+  background: linear-gradient(100deg, var(--or-fonce) 0%, #b8923f 45%, var(--or-fonce) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .nav ul,
 .footer ul {
@@ -207,19 +202,78 @@ a { color: inherit; }
 }
 .nav li a:hover { color: var(--or-nuit); border-bottom-color: var(--or); }
 
-.hero-text {
-  padding-block: clamp(4rem, 12vw, 8.5rem) clamp(4.5rem, 12vw, 8rem);
+/* ── En-tête ── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-.hero-text h1 { max-width: 17ch; margin-inline: auto; }
+/* Trame de brocart en fil doré, derrière le modèle mis en avant. */
+.hero-cloth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: var(--or);
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 38%, #000 100%);
+}
+.hero-in {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.hero-text h1 { max-width: 16ch; font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
 .hero-text p {
-  margin: 1.75rem auto 0;
-  max-width: 40ch;
+  margin-top: 1.75rem;
+  max-width: 38ch;
   font-size: clamp(1.1rem, 2vw, 1.2rem);
   color: var(--encre-douce);
 }
-.hero-text .ornement { margin-bottom: 2.25rem; }
+.hero-text .ornement { justify-content: flex-start; margin-bottom: 2.25rem; }
+.hero-text .ornement::before { display: none; }
+.hero-text .actions { justify-content: flex-start; }
+
+.vedette { margin: 0; text-align: center; }
+.vedette .visuel { max-width: 24rem; margin-inline: auto; box-shadow: 0 30px 60px -30px rgb(108 82 20 / 0.45); }
+.vedette figcaption {
+  margin-top: 1.4rem;
+  font: 500 1.5rem/1.2 var(--titre);
+}
+.vedette figcaption span {
+  display: block;
+  margin-top: 0.3rem;
+  font: 400 1rem/1.4 var(--texte);
+  letter-spacing: 0.06em;
+  color: var(--or-fonce);
+}
+
+/* Cadre en arche, comme une porte marocaine. */
+.arche,
+.arche::after { border-radius: 999px 999px 0 0; }
+
+/* Bouton WhatsApp flottant, sur téléphone seulement. */
+.flottant {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  display: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #8f6e22, #775a15);
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgb(38 34 28 / 0.5);
+}
 
 /* ── Sections ── */
+section[id] { scroll-margin-top: 4.5rem; }
 .section { padding-block: clamp(4.5rem, 11vw, 8.5rem); }
 .section-head { text-align: center; }
 .section-head h2::after {
@@ -270,7 +324,7 @@ a { color: inherit; }
   pointer-events: none;
 }
 button.visuel { cursor: zoom-in; }
-.visuel svg { width: 100%; height: 100%; padding: 13%; }
+.visuel svg { width: 100%; height: 100%; padding: 15% 12% 9%; }
 .visuel img { width: 100%; height: 100%; object-fit: cover; }
 button.visuel > * { transition: transform 0.5s ease; }
 button.visuel:hover > * { transform: scale(1.035); }
@@ -379,7 +433,7 @@ details p { padding-bottom: 1.5rem; margin: 0; color: var(--encre-douce); }
   text-align: center;
 }
 .footer .ornement { margin-bottom: 2rem; }
-.footer .brand { display: block; margin-bottom: 1.25rem; }
+.footer .brand { display: inline-block; margin-bottom: 1.25rem; }
 .footer li a { color: var(--encre-douce); }
 .footer li a:hover { color: var(--sapin); border-bottom-color: var(--sapin); }
 
@@ -432,22 +486,32 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 .vignettes img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── Page de texte (mentions légales) ── */
-.page-head { text-align: center; border-bottom: var(--filet); }
-.page-head .nav { padding-bottom: 1.75rem; }
 .prose { padding-block: 4rem 6rem; max-width: 44rem; }
 .prose h1 { font-size: clamp(2.3rem, 5vw, 3.2rem); margin-bottom: 2.5rem; }
 .prose h2 { font-size: 1.7rem; margin: 2.75rem 0 0.9rem; }
 .prose p { color: var(--encre-douce); }
 .prose mark { background: #f1e3bd; color: var(--encre); padding: 0 0.25em; }
 
-@media (max-width: 40rem) {
-  .nav ul { gap: 0 1.25rem; }
-  .brand { font-size: 1.25rem; }
+@media (max-width: 56rem) {
+  .hero-in { grid-template-columns: 1fr; text-align: center; }
+  .hero-text h1, .hero-text p { margin-inline: auto; }
+  .hero-text h1 { max-width: 17ch; }
+  .hero-text .ornement { justify-content: center; }
+  .hero-text .ornement::before { display: block; }
+  .hero-text .actions { justify-content: center; }
+  .vedette .visuel { max-width: 19rem; }
   .hero-cloth {
-    -webkit-mask-image: linear-gradient(#000 0%, transparent 22%, transparent 80%, #000 100%);
-    mask-image: linear-gradient(#000 0%, transparent 22%, transparent 80%, #000 100%);
-    opacity: 0.4;
+    -webkit-mask-image: linear-gradient(transparent 45%, #000 100%);
+    mask-image: linear-gradient(transparent 45%, #000 100%);
   }
+  .nav-cta { display: none; }
+}
+
+@media (max-width: 40rem) {
+  .topbar { position: static; }
+  .nav { flex-direction: column; gap: 0.35rem; padding-block: 1.25rem 0.6rem; }
+  .nav ul { gap: 0 1.25rem; }
+  .brand { font-size: 1.25rem; margin-right: -0.3em; }
   .hero-text .actions .btn,
   .section > .actions .btn { flex: 1 1 100%; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 2.75rem 1rem; }
@@ -456,6 +520,8 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
   .carte-bas .btn { align-self: stretch; padding-inline: 0.5rem; }
   h3 { font-size: 1.45rem; }
   .facts dd { font-size: 1.25rem; }
+  .flottant { display: grid; }
+  .footer { padding-bottom: 5.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
