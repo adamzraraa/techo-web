@@ -264,10 +264,10 @@
     </button>
     <div class="fiche-in">
       <div class="fiche-visuel">
-        <button class="voisin voisin-avant" type="button" data-voisin="-1" aria-label="Modèle précédent">
+        <button class="voisin voisin-avant" type="button" data-photo-pas="-1" aria-label="Photo précédente" hidden>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button class="voisin voisin-apres" type="button" data-voisin="1" aria-label="Modèle suivant">
+        <button class="voisin voisin-apres" type="button" data-photo-pas="1" aria-label="Photo suivante" hidden>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="visuel" id="fiche-image"></div>
@@ -282,6 +282,10 @@
         <div class="actions" id="fiche-actions"></div>
         <button class="lien" type="button" id="fiche-partager">Partager ce modèle</button>
         <input class="fiche-lien" id="fiche-lien" type="text" readonly hidden aria-label="Lien de ce modèle">
+        <div class="fiche-voisins" id="fiche-voisins">
+          <button class="lien" type="button" data-voisin="-1">Modèle précédent</button>
+          <button class="lien" type="button" data-voisin="1">Modèle suivant</button>
+        </div>
       </div>
     </div>
   </dialog>

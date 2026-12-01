@@ -1,6 +1,27 @@
 (function () {
   "use strict";
 
+  /* Si js/produits.js contient une erreur de saisie, rien n'y est lisible :
+     on l'indique à la place des modèles au lieu de laisser la page vide. */
+  if (typeof BOUTIQUE === "undefined" || typeof PRODUITS === "undefined") {
+    var vide = document.getElementById("grille-produits");
+    if (vide) vide.outerHTML = '<p class="notice">Les modèles ne peuvent pas s\'afficher pour le moment. Revenez un peu plus tard.</p>';
+    if (window.console) console.error("js/produits.js n'a pas pu être lu : vérifiez les guillemets, les virgules et les accolades.");
+    return;
+  }
+
+  /* On complète ce qui manquerait dans un modèle, pour qu'un oubli ne casse pas la page. */
+  for (var k = PRODUITS.length - 1; k >= 0; k--) {
+    var m = PRODUITS[k];
+    if (!m || !m.nom) { PRODUITS.splice(k, 1); continue; }
+    m.nom = String(m.nom);
+    m.description = m.description || "";
+    m.photos = Array.isArray(m.photos) ? m.photos : m.photos ? [m.photos] : [];
+    m.couleurs = { fond: (m.couleurs && m.couleurs.fond) || "#5e1429", motif: (m.couleurs && m.couleurs.motif) || "#c9a45c" };
+    if (m.disponible === undefined) m.disponible = true;
+    if (typeof m.prix !== "number" || !(m.prix >= 0)) m.prix = null; /* prix absent : « Prix sur demande » */
+  }
+
   /* ══════════ Outils ══════════ */
 
   var WHATSAPP_ICON =
@@ -21,8 +42,14 @@
     return prix.toLocaleString("fr-FR") + " €";
   }
 
+  /* Le prix en toutes lettres pour les messages. */
+  function prixTexte(p) {
+    return p.prix === null ? "prix sur demande" : euros(p.prix);
+  }
+
   /* Le prix, précédé de l'ancien prix barré s'il y a une promotion. */
   function prixHTML(p) {
+    if (p.prix === null) return "Prix sur demande";
     if (p.ancienPrix && p.ancienPrix > p.prix) {
       return '<s><span class="vh">Ancien prix : </span>' + euros(p.ancienPrix) + '</s> <span class="vh">Prix actuel : </span>' + euros(p.prix);
     }
@@ -31,7 +58,7 @@
 
   /* « Bleu nuit » devient « bleu-nuit » : sert à fabriquer le lien de chaque modèle. */
   function slug(nom) {
-    return nom.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return String(nom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function lienWhatsApp(message) {
@@ -39,16 +66,22 @@
   }
 
   function messageCommande(p) {
-    return "Bonjour, je souhaite commander le jabador « " + p.nom + " » (" + euros(p.prix) + "). Est-il toujours disponible ?";
+    return "Bonjour, je souhaite commander le jabador « " + p.nom + " »" + (p.prix === null ? "" : " (" + euros(p.prix) + ")") + ". Est-il toujours disponible ?";
+  }
+
+  /* Le total d'une liste de modèles, ou null si l'un d'eux n'a pas de prix affiché. */
+  function total(liste) {
+    return liste.some(function (p) { return p.prix === null; })
+      ? null
+      : liste.reduce(function (somme, p) { return somme + p.prix; }, 0);
   }
 
   function messageSelection(liste) {
     if (liste.length === 1) return messageCommande(liste[0]);
-    var total = liste.reduce(function (somme, p) { return somme + p.prix; }, 0);
     return (
       "Bonjour, je souhaite commander ces jabadors :\n" +
-      liste.map(function (p) { return "• " + p.nom + " (" + euros(p.prix) + ")"; }).join("\n") +
-      "\nTotal : " + euros(total) + "\nSont-ils toujours disponibles ?"
+      liste.map(function (p) { return "• " + p.nom + " (" + prixTexte(p) + ")"; }).join("\n") +
+      (total(liste) === null ? "" : "\nTotal : " + euros(total(liste))) + "\nSont-ils toujours disponibles ?"
     );
   }
 
@@ -214,7 +247,13 @@
     return;
   }
 
-  PRODUITS.forEach(function (p) { p.slug = slug(p.nom); });
+  /* Chaque modèle reçoit son lien ; deux modèles de même nom sont distingués par un numéro. */
+  var dejaPris = {};
+  PRODUITS.forEach(function (p) {
+    var base = slug(p.nom) || "modele";
+    dejaPris[base] = (dejaPris[base] || 0) + 1;
+    p.slug = dejaPris[base] > 1 ? base + "-" + dejaPris[base] : base;
+  });
 
   grille.innerHTML = PRODUITS.map(function (p, n) {
     var nom = echapper(p.nom);
@@ -257,8 +296,8 @@
       "<figcaption>Jabador " + echapper(p.nom) + "<span>" + prixHTML(p) + "</span></figcaption>" + teintes;
   }
 
-  if (vedette && disponibles.length) {
-    afficherVedette(disponibles[0]);
+  if (vedette) {
+    afficherVedette(disponibles.length ? disponibles[0] : 0);
     vedette.addEventListener("click", function (e) {
       /* Après un changement de modèle, le focus reste sur la pastille choisie. */
       var b = e.target.closest("[data-teinte]");
@@ -303,12 +342,11 @@
     barre.hidden = !liste.length;
     document.body.classList.toggle("a-selection", liste.length > 0);
     if (!liste.length) return;
-    var total = liste.reduce(function (somme, p) { return somme + p.prix; }, 0);
     document.getElementById("selection-compte").textContent = liste.length + (liste.length > 1 ? " jabadors" : " jabador");
     document.getElementById("selection-noms").textContent = liste.map(function (p) { return p.nom; }).join(", ");
     var commander = document.getElementById("selection-commander");
     commander.href = lienWhatsApp(messageSelection(liste));
-    commander.innerHTML = WHATSAPP_ICON + "Commander, " + euros(total);
+    commander.innerHTML = WHATSAPP_ICON + "Commander" + (total(liste) === null ? "" : ", " + euros(total(liste)));
   }
 
   function basculer(p) {
@@ -343,30 +381,44 @@
     );
   }
 
+  var photoCourante = 0;
+
+  /* Affiche la photo n° i du modèle ouvert (en boucle : après la dernière, la première). */
+  function montrerPhoto(i) {
+    var p = PRODUITS[ouvert];
+    var total = p.photos.length;
+    var image = document.getElementById("fiche-image");
+    if (!total) {
+      image.innerHTML = illustration(p, "fiche-" + ouvert);
+      return;
+    }
+    photoCourante = (i + total) % total;
+    image.innerHTML =
+      '<img src="images/' + encodeURI(p.photos[photoCourante]) + '" alt="Jabador ' + echapper(p.nom) +
+      (total > 1 ? ", photo " + (photoCourante + 1) + " sur " + total : "") + '">';
+    document.querySelectorAll("#fiche-vignettes button").forEach(function (v, n) {
+      if (n === photoCourante) v.setAttribute("aria-current", "true");
+      else v.removeAttribute("aria-current");
+    });
+  }
+
   function ouvrirFiche(n) {
     var p = PRODUITS[n];
-    var image = document.getElementById("fiche-image");
     var vignettes = document.getElementById("fiche-vignettes");
+    var plusieurs = p.photos.length > 1;
     ouvert = n;
 
     document.getElementById("fiche-nom").textContent = "Jabador " + p.nom;
     document.getElementById("fiche-prix").innerHTML = prixHTML(p);
     document.getElementById("fiche-description").textContent = p.description;
-    image.innerHTML = visuel(p, "fiche-" + n, p.photos[0]);
 
-    vignettes.innerHTML =
-      p.photos.length > 1
-        ? p.photos.map(function (photo, i) {
-            return '<button type="button" data-photo="' + i + '" aria-label="Photo ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + '><img src="images/' + encodeURI(photo) + '" alt=""></button>';
-          }).join("")
-        : "";
-    vignettes.onclick = function (e) {
-      var b = e.target.closest("[data-photo]");
-      if (!b) return;
-      image.innerHTML = visuel(p, "fiche-" + n, p.photos[b.dataset.photo]);
-      vignettes.querySelectorAll("button").forEach(function (v) { v.removeAttribute("aria-current"); });
-      b.setAttribute("aria-current", "true");
-    };
+    vignettes.innerHTML = plusieurs
+      ? p.photos.map(function (photo, i) {
+          return '<button type="button" data-photo="' + i + '" aria-label="Photo ' + (i + 1) + '"><img src="images/' + encodeURI(photo) + '" alt=""></button>';
+        }).join("")
+      : "";
+    document.querySelectorAll("[data-photo-pas]").forEach(function (b) { b.hidden = !plusieurs; });
+    montrerPhoto(0);
 
     /* Mesures, composition, entretien : affichés seulement s'ils sont renseignés. */
     var details = (BOUTIQUE.mesures || []).slice();
@@ -383,6 +435,7 @@
     document.getElementById("fiche-lien").hidden = true;
 
     if (!fiche.open) fiche.showModal();
+    fiche.scrollTop = 0;
     adresse("#jabador-" + p.slug);
   }
 
@@ -416,6 +469,12 @@
     var voisin = e.target.closest("[data-voisin]");
     if (voisin) return ouvrirVoisin(Number(voisin.dataset.voisin));
 
+    var pas = e.target.closest("[data-photo-pas]");
+    if (pas) return montrerPhoto(photoCourante + Number(pas.dataset.photoPas));
+
+    var vignette = e.target.closest("[data-photo]");
+    if (vignette) return montrerPhoto(Number(vignette.dataset.photo));
+
     var p = PRODUITS[ouvert];
 
     if (e.target.closest("[data-choisir-fiche]")) {
@@ -442,7 +501,7 @@
         navigator.clipboard.writeText(url).then(function () { partager.textContent = "Lien copié"; }, montrerLien);
       };
       if (navigator.share) {
-        navigator.share({ title: titre, text: titre + ", " + euros(p.prix), url: url }).catch(function (err) {
+        navigator.share({ title: titre, text: titre + ", " + prixTexte(p), url: url }).catch(function (err) {
           /* « AbortError » : la cliente a refermé le menu de partage, il n'y a rien à faire. */
           if (!err || err.name !== "AbortError") copier();
         });
@@ -456,12 +515,25 @@
   function ouvrirVoisin(pas) {
     ouvrirFiche((ouvert + pas + PRODUITS.length) % PRODUITS.length);
   }
+  /* Flèches du clavier : photo suivante s'il y en a plusieurs, sinon modèle suivant. */
   fiche.addEventListener("keydown", function (e) {
-    if (PRODUITS.length < 2) return;
-    if (e.key === "ArrowLeft") ouvrirVoisin(-1);
-    if (e.key === "ArrowRight") ouvrirVoisin(1);
+    var sens = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+    if (!sens || e.target.matches("input, textarea")) return;
+    if (PRODUITS[ouvert].photos.length > 1) montrerPhoto(photoCourante + sens);
+    else if (PRODUITS.length > 1) ouvrirVoisin(sens);
   });
-  document.querySelectorAll("[data-voisin]").forEach(function (b) { b.hidden = PRODUITS.length < 2; });
+  document.getElementById("fiche-voisins").hidden = PRODUITS.length < 2;
+
+  /* Sur téléphone : glisser le doigt sur la photo pour passer à la suivante. */
+  var departX = null;
+  var zonePhoto = document.getElementById("fiche-image");
+  zonePhoto.addEventListener("touchstart", function (e) { departX = e.touches[0].clientX; }, { passive: true });
+  zonePhoto.addEventListener("touchend", function (e) {
+    if (departX === null || PRODUITS[ouvert].photos.length < 2) return;
+    var ecart = e.changedTouches[0].clientX - departX;
+    departX = null;
+    if (Math.abs(ecart) > 40) montrerPhoto(photoCourante + (ecart < 0 ? 1 : -1));
+  });
 
   fiche.addEventListener("close", function () {
     ouvert = -1;
@@ -490,13 +562,15 @@
         description: p.description,
         brand: { "@type": "Brand", name: marque.trim() },
         url: base + "#jabador-" + p.slug,
-        offers: {
+      };
+      if (p.prix !== null) {
+        produit.offers = {
           "@type": "Offer",
           price: p.prix,
           priceCurrency: "EUR",
           availability: "https://schema.org/" + (p.disponible ? "InStock" : "OutOfStock"),
-        },
-      };
+        };
+      }
       if (p.photos.length) {
         produit.image = p.photos.map(function (photo) { return new URL("images/" + encodeURI(photo), base).href; });
       }

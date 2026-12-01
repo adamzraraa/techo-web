@@ -766,6 +766,18 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
   font: 400 0.9375rem/1.4 var(--texte);
 }
 .aide a { color: var(--sapin); text-underline-offset: 0.25em; }
+/* Dans la fiche, la photo est montrée en entier, sans recadrage. */
+#fiche-image img { object-fit: contain; }
+#fiche-image:has(img)::after { display: none; }
+.fiche-voisins {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: var(--filet);
+}
+.fiche-voisins .lien { margin-top: 0; }
 .close {
   position: absolute;
   top: 0.75rem;
@@ -874,3 +886,7 @@ dialog::backdrop { background: rgb(38 34 28 / 0.55); }
 }
 .introuvable h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); margin-block: 2rem 1.25rem; }
 .introuvable p { color: var(--encre-douce); }
+
+/* Sans modèle à mettre en avant, l'en-tête passe sur une seule colonne. */
+.vedette:empty { display: none; }
+.hero-in:has(.vedette:empty) { grid-template-columns: 1fr; }
